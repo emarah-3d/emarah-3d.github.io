@@ -58,6 +58,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #go .en{display:block;font-size:13px;font-weight:600}
 #novr{display:grid;gap:16px;justify-items:center}#novr p{margin:0;font-weight:700;font-size:19px;line-height:1.5}#novr .en{display:block;font-size:14px;font-weight:600}
 #novr a{color:#fff;text-decoration:none;border:2px solid rgba(255,255,255,.45);border-radius:14px;padding:10px 22px;font-weight:700;font-size:17px;line-height:1.35;text-align:center}
+#vrw{margin:0;font-weight:700;font-size:19px;line-height:1.6;text-align:center}#vrw .en{display:block;font-size:14px;font-weight:600}
 #vr{font-size:26px!important;min-height:84px;padding:12px 44px!important}
 </style>
 <section id="start">
@@ -68,6 +69,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <div id="bar"><i></i></div>
   <p id="msg">جارٍ تحميل المشروع<br><span class="en">Loading the project</span></p>
   <div id="go" hidden>
+   <p id="vrw" hidden><span></span><span class="en"></span></p>
    <button id="vr" hidden>ادخل بالنظارة<span class="en">Enter VR</span></button>
    <div id="novr" hidden><p>هذا الرابط خاص بالنظارة. افتحه من متصفح النظارة.<span class="en">This link is for the headset. Open it in the headset browser.</span></p><a href="../qsab/">افتح المشروع على هذا الجهاز<span class="en">Open the project on this device</span></a></div>
   </div>
@@ -248,7 +250,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </form></div>
 <script>
 (()=>{
-const PAGE='qsab-vr',VER='c7ab009e140f',DB='qsab-vr',KEY='code-'+PAGE,S=window.isSecureContext&&crypto.subtle,E=new TextEncoder(),$=s=>document.querySelector('#gate '+s),out=$('output'),inp=$('input'),btn=$('button');
+const PAGE='qsab-vr',VER='dec9d6226a22',DB='qsab-vr',KEY='code-'+PAGE,S=window.isSecureContext&&crypto.subtle,E=new TextEncoder(),$=s=>document.querySelector('#gate '+s),out=$('output'),inp=$('input'),btn=$('button');
 const store={get(k){try{return localStorage.getItem(k)||''}catch{return''}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch{}}};store.set('qsab-me','');
 const tell=(ar,en)=>{out.textContent=ar;const s=document.createElement('span');s.lang='en';s.dir='ltr';s.textContent=en;out.append(s)};
 const DEV=(()=>{let d=store.get('dev');if(!/^[A-Z2-9]{4}$/.test(d)){d=[...crypto.getRandomValues(new Uint8Array(4))].map(v=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[v%31]).join('');store.set('dev',d)}return d})();
