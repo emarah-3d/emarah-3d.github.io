@@ -117,11 +117,13 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 <div id="top" hidden>
  <button id="names" aria-pressed="true">الأسماء<span class="en">Names</span></button>
  <button id="meas" aria-pressed="false">قياس<span class="en">Measure</span></button>
+ <button id="photo" hidden>صورة<span class="en">Photo</span></button>
  <button id="man" aria-pressed="false" hidden>المرشد<span class="en">Guide</span></button>
  <button id="help">مساعدة<span class="en">Help</span></button>
  <button id="full">ملء الشاشة<span class="en">Full screen</span></button>
 </div>
 <div id="hint" class="off"></div>
+<div id="shot" hidden><img alt="الصورة | Photo"><div><button class="go" data-k="save">حفظ<span class="en">Save</span></button><button data-k="send">إرسال<span class="en">Send</span></button><button data-k="x">إغلاق<span class="en">Close</span></button></div></div>
 <div id="stick" hidden aria-hidden="true"><i></i></div>
 <div id="lift" hidden><p></p><div></div></div>
 <div id="floor" hidden><button class="up" aria-label="الدور الأعلى"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button><p></p><button class="dn" aria-label="الدور الأسفل"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></div>
@@ -184,7 +186,8 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #guide header{display:flex;justify-content:space-between;align-items:center;max-width:760px;margin:0 auto}#guide header button{min-width:72px;min-height:46px;border-radius:10px;background:rgba(255,255,255,.14);font-weight:700}
 #guide h2{margin:0;font-size:23px;font-weight:800}#guide section{max-width:760px;margin:18px auto 0}#guide h3{margin:0 0 4px;font-size:18px;font-weight:800;color:#ffc48a}#guide h3 .en{font-size:14px;margin-right:10px;color:var(--soft)}
 #guide dl{margin:0;display:grid;grid-template-columns:minmax(104px,auto) 1fr;gap:0 16px}#guide dt,#guide dd{margin:0;padding:8px 0;border-top:1px solid rgba(255,255,255,.12);font-size:15.5px;line-height:1.5}#guide dt{font-weight:800}#guide dd{color:#ece8df}#guide dd .en{display:block;font-size:13px;color:var(--soft);text-align:right}
-@media(max-width:520px){#top button{padding:4px 9px;font-size:13.5px;white-space:nowrap}#top{gap:6px}}
+@media(max-width:520px){#top button{padding:4px 9px;font-size:13.5px;white-space:nowrap}#top{gap:6px}#top.many{display:grid;grid-template-columns:repeat(4,1fr)}#top.many button{padding:4px 3px}#top.many~#off{top:calc(122px + env(safe-area-inset-top))}}
+#shot{position:fixed;inset:0;z-index:14;background:rgba(10,12,13,.9);display:grid;grid-template-rows:1fr auto;gap:14px;padding:calc(16px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));justify-items:center}#shot[hidden]{display:none}#shot img{max-width:100%;max-height:100%;min-height:0;object-fit:contain;border-radius:10px;align-self:center}#shot div{display:flex;gap:10px;width:100%;max-width:560px}#shot button{flex:1;min-height:54px;border-radius:13px;background:var(--panel);font-weight:800;font-size:16.5px;line-height:1.25}#shot button.go{background:var(--accent);color:#1c1206}#shot .en{display:block;font-size:12px;font-weight:600;opacity:.8}
 @media(max-height:480px){#mbar{top:64px;left:auto;right:12px;transform:none;width:330px;padding:8px 10px;gap:6px}#mbar .row button{min-height:38px}}
 </style>
 <div id="mbar" hidden>
@@ -222,7 +225,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #gate h1{margin:0;font-size:27px;font-weight:800;line-height:1.4}#gate h1 span{display:block;font-size:16px;font-weight:600;color:#d9d5cc}
 #gate label{display:block;margin:20px 0 8px;font-size:18px;font-weight:700;line-height:1.4}#gate label span{display:block;font-size:14px;font-weight:600;color:#d9d5cc}
 #gate input{box-sizing:border-box;width:100%;height:58px;border-radius:13px;border:2px solid rgba(255,255,255,.35);background:#101415;color:#fff;font:700 21px/1 Montserrat,monospace;letter-spacing:.06em;text-align:center;text-transform:uppercase;direction:ltr}
-#gate input:focus{outline:none;border-color:#f08a2c}
+#gate #name{text-transform:none;letter-spacing:0;font:700 19px/1 Cairo,Montserrat,sans-serif;direction:rtl}#gate input:focus{outline:none;border-color:#f08a2c}
 #gate button{width:100%;min-height:56px;margin-top:12px;border:0;border-radius:13px;background:#f08a2c;color:#1c1206;font:800 19px/1.25 Cairo,system-ui,sans-serif;cursor:pointer}#gate button:disabled{opacity:.55}
 #gate output{display:block;min-height:46px;margin-top:14px;font-size:16px;font-weight:700;line-height:1.45;color:#ffb877}#gate output span{display:block;font-size:13.5px;font-weight:600;color:#d9d5cc}
 #gate small{display:block;margin-top:6px;font-size:14px;color:#d9d5cc;line-height:1.5}
@@ -231,19 +234,26 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
  <h1>سكن موظفي القدية<span lang="en" dir="ltr">Qiddiya Staff Accommodation</span></h1>
  <label for="code">أدخل رمز الدخول<span lang="en" dir="ltr">Enter your access code</span></label>
  <input id="code" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="24" placeholder="XXXX-XXXX-XXXX">
+ <div id="who" hidden><label for="name">الاسم<span lang="en" dir="ltr">Your name</span></label><input id="name" autocomplete="name" maxlength="60"></div>
  <button>دخول | Enter</button><output role="status"></output>
- <small>الرمز من ابراهيم عماره<br><span lang="en" dir="ltr">Codes are issued by Ibrahim Emarah</span></small>
+ <small>الرمز من ابراهيم عماره، ويصله إشعار عند الدخول<br><span lang="en" dir="ltr">Codes are issued by Ibrahim Emarah, who is notified of each visit</span></small>
 </form></div>
 <script>
 (()=>{
-const PAGE='qsab-vr',VER='283993283c29',DB='qsab-vr',KEY='code-'+PAGE,S=window.isSecureContext&&crypto.subtle,E=new TextEncoder(),$=s=>document.querySelector('#gate '+s),out=$('output'),inp=$('input'),btn=$('button');
+const PAGE='qsab-vr',VER='56fe8addb95b',DB='qsab-vr',KEY='code-'+PAGE,S=window.isSecureContext&&crypto.subtle,E=new TextEncoder(),$=s=>document.querySelector('#gate '+s),out=$('output'),inp=$('input'),btn=$('button');
 const store={get(k){try{return localStorage.getItem(k)||''}catch{return''}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch{}}};store.set('qsab-me','');
 const tell=(ar,en)=>{out.textContent=ar;const s=document.createElement('span');s.lang='en';s.dir='ltr';s.textContent=en;out.append(s)};
+const DEV=(()=>{let d=store.get('dev');if(!/^[A-Z2-9]{4}$/.test(d)){d=[...crypto.getRandomValues(new Uint8Array(4))].map(v=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[v%31]).join('');store.set('dev',d)}return d})();
+const kind=(()=>{const a=navigator.userAgent;return/Quest|OculusBrowser/.test(a)?'نظارة':/iPhone/.test(a)?'آيفون':/iPad/.test(a)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1?'آيباد':/Android/.test(a)?(/Mobile/.test(a)?'موبايل أندرويد':'تابلت أندرويد'):/Windows/.test(a)?'كمبيوتر ويندوز':/Mac/.test(a)?'ماك':'جهاز آخر'})();
+const LINK={'qsab':'المشروع كله','qsab-phase1':'المرحلة الأولى','qsab-vr':'النظارة'}[PAGE],unname=t=>{try{return new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))).slice(0,60)}catch{return''}};
+async function note(log){          // tells the owner who came in, once per visit; kept for later when there is no connection
+  const L=JSON.parse(store.get('wait')||'[]'),last=+store.get('told-'+PAGE)||0;if(Date.now()-last>18e5){L.push([store.get('name')||'بدون اسم',LINK,kind,'جهاز '+DEV,...(navigator.onLine?[]:['بدون إنترنت، '+new Date().toLocaleString('ar-EG',{timeZone:'Asia/Riyadh'})])].join(' | '));store.set('told-'+PAGE,String(Date.now()))}
+  const rest=[];for(const t of L)try{await fetch(log.u,{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams({[log.e]:t})})}catch{rest.push(t)}store.set('wait',rest.length?JSON.stringify(rest.slice(-20)):'')}
 const clean=c=>c.toUpperCase().replace(/O/g,'0').replace(/[IL]/g,'1').replace(/[^0-9A-Z]/g,'');
 const hmac=async(k,m)=>new Uint8Array(await S.sign('HMAC',k,m)),cat=(a,b)=>{const r=new Uint8Array(a.length+b.length);r.set(a);r.set(b,a.length);return r},Z=new Uint8Array(12);
 const open_=async(raw,iv,ct)=>S.decrypt({name:'AES-GCM',iv},await S.importKey('raw',raw,'AES-GCM',false,['decrypt']),ct);
 async function state(){          // the owner's switch and the server's clock; null without a connection
-  try{const c=new AbortController(),t=setTimeout(()=>c.abort(),9000),r=await fetch('../state.txt?t='+Date.now(),{cache:'no-store',signal:c.signal});clearTimeout(t);if(!r.ok)return null;const d=Date.parse(r.headers.get('date')||''),a=+(r.headers.get('age')||0);return{on:!/^\s*OFF/i.test(await r.text()),now:d?d+a*1000:Date.now()}}catch{return null}}
+  try{const c=new AbortController(),t=setTimeout(()=>c.abort(),9000),r=await fetch('../state.txt?t='+Date.now(),{cache:'no-store',signal:c.signal});clearTimeout(t);if(!r.ok)return null;const d=Date.parse(r.headers.get('date')||''),a=+(r.headers.get('age')||0);const x=await r.text();return{on:!/^\s*OFF/i.test(x),no:x.toUpperCase().split(/\s+/).slice(1),now:d?d+a*1000:Date.now()}}catch{return null}}
 const day=t=>new Date(t).toLocaleString('ar-EG',{timeZone:'Asia/Riyadh',weekday:'long',day:'numeric',month:'long'}),dayE=t=>new Date(t).toLocaleString('en-GB',{timeZone:'Asia/Riyadh',day:'numeric',month:'short'});
 async function unlock(code){
   const D=await S.importKey('raw',await S.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:E.encode('qsab-gate-v1|'+PAGE),iterations:200000},await S.importKey('raw',E.encode(code),'PBKDF2',false,['deriveBits']),256),{name:'HMAC',hash:'SHA-256'},false,['sign']);
@@ -255,22 +265,29 @@ async function unlock(code){
 async function purge(){          // nothing stays on a device that may only look
   try{for(const r of await navigator.serviceWorker.getRegistrations())if(r.scope===new URL('./',location.href).href)await r.unregister()}catch{}try{indexedDB.deleteDatabase(DB)}catch{}}
 const refuse=(q,s)=>{const now=s?s.now:Math.max(Date.now(),+store.get('seen')||0);if(s)store.set('seen',String(s.now));
-  if(q.owner)return null;if(!s&&!q.save)return['يحتاج إلى اتصال بالإنترنت','An internet connection is needed'];if(s&&!s.on)return['العرض مغلق حاليًا','The presentation is closed at the moment'];
+  if(q.owner)return null;if(!s&&!q.save)return['يحتاج إلى اتصال بالإنترنت','An internet connection is needed'];if(s&&!s.on)return['العرض مغلق حاليًا','The presentation is closed at the moment'];if(s&&s.no.includes(DEV))return['هذا الجهاز غير مصرح له بالدخول','This device is not allowed in'];
   if(now<q.from)return['يبدأ الرمز يوم '+day(q.from),'This code starts on '+dayE(q.from)];if(now>q.to)return['انتهت صلاحية الرمز','This code has expired'];return null};
 async function go(code,typed){
   btn.disabled=true;tell('جارٍ التحقق','Checking');let q,s;
   try{[q,s]=await Promise.all([unlock(code),state()])}catch(e){console.warn(e);btn.disabled=false;tell('تعذر الاتصال. تأكد من الإنترنت ثم حاول مرة أخرى','No connection. Check the internet and try again');return}
   btn.disabled=false;if(!q){store.set(KEY,'');await purge();tell(typed?'الرمز غير صحيح':'الرمز لم يعد يعمل',typed?'That code is not right':'This code no longer works');return}
   const no=refuse(q,s);if(no){if(s&&s.now>q.to){store.set(KEY,'');await purge()}tell(...no);return}
+  if(!q.owner&&!store.get('name')){const n=$('#name').value.trim();if(n.length<3){$('#who').hidden=false;tell('اكتب اسمك للدخول','Type your name to enter');$('#name').focus();return}store.set('name',n.slice(0,60))}
   store.set(KEY,code);const ck=await S.importKey('raw',q.ck,'AES-GCM',false,['decrypt']);if(!q.save)await purge();
   const dec=async u=>{u=new Uint8Array(u);return S.decrypt({name:'AES-GCM',iv:u.subarray(0,12)},ck,u.subarray(12))};
   window.__Q=Object.freeze({dec,X:async u=>{const r=await fetch(u);return r.ok?new Response(await dec(await r.arrayBuffer())):r},save:q.save,owner:q.owner,me:q.me});
+  if(!q.save){             // look only: the visitor's name stays over the picture, and a computer hides it when the page loses the focus
+    const e=t=>t.replace(/[<>&"]/g,''),t=e(store.get('name'))+' · '+DEV+' · '+new Date(s?s.now:Date.now()).toLocaleDateString('en-GB',{timeZone:'Asia/Riyadh'}),svg=`<svg xmlns="http://www.w3.org/2000/svg" width="330" height="190"><g transform="rotate(-24 165 95)" font-family="Tahoma,Arial,sans-serif" font-size="17" font-weight="700" text-anchor="middle"><text x="165" y="100" fill="none" stroke="#000" stroke-opacity=".20" stroke-width="2.5">${t}</text><text x="165" y="100" fill="#fff" fill-opacity=".34">${t}</text></g></svg>`,w=document.createElement('div');
+    w.style.cssText='position:fixed;inset:0;z-index:8;pointer-events:none;background:url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';const put=()=>{if(!w.isConnected)document.body.append(w)};put();setInterval(put,3000);
+    if(matchMedia('(hover:hover) and (pointer:fine)').matches){const k=document.createElement('div');k.style.cssText='position:fixed;inset:0;z-index:29;background:#14181a;color:#fff;display:none;place-items:center;font:700 22px/1.6 Cairo,sans-serif;text-align:center';k.innerHTML='<div>اضغط هنا للمتابعة<br><span dir="ltr" style="font-size:16px;color:#d9d5cc">Click here to continue</span></div>';document.body.append(k);
+      const hide=()=>k.style.display='grid',show=()=>k.style.display='none';addEventListener('blur',hide);document.addEventListener('visibilitychange',()=>{if(document.hidden)hide()});addEventListener('focus',show);k.onclick=show;addEventListener('keydown',e=>{if(e.key==='PrintScreen'||e.metaKey&&e.shiftKey)hide()});addEventListener('keyup',e=>{if(e.key==='PrintScreen'){hide();try{navigator.clipboard.writeText('')}catch{}}})}}
+  if(!q.owner)(async()=>{try{const l=JSON.parse(await(await __Q.X('log.bin?v='+VER)).text());if(l.u){await note(l);addEventListener('online',()=>note(l))}}catch(e){console.warn(e)}})();
   let u;try{u=URL.createObjectURL(new Blob([await(await __Q.X('app.js?v='+VER)).blob()],{type:'text/javascript'}))}catch(e){console.error(e);tell('تعذر الاتصال. تأكد من الإنترنت ثم حاول مرة أخرى','No connection. Check the internet and try again');return}
   document.querySelector('#gate').hidden=true;try{await import(u)}catch(e){console.error(e);return}URL.revokeObjectURL(u);
   let miss=0;if(!q.owner)setInterval(async()=>{const s=await state();miss=s?0:miss+1;if(s?refuse(q,s):q.save?refuse(q,null):miss>5)location.reload()},60000)}
 document.querySelector('#gate form').onsubmit=e=>{e.preventDefault();const c=clean(inp.value);if(c.length<12){tell('الرمز 12 حرفًا ورقمًا','The code has 12 characters');return}go(c,true)};
 if(!S){tell('هذا المتصفح لا يدعم العرض الآمن','This browser cannot open the secured page');btn.disabled=true;return}
-const h=location.hash.match(/[#&]c=([\w-]+)/);let c=h?clean(h[1]):'';if(h)history.replaceState(null,'',location.pathname);if(!c)c=clean(store.get(KEY));if(c){inp.value=(c.match(/.{1,4}/g)||[]).join('-');go(c,!!h)}
+const h=location.hash.match(/[#&]c=([\w-]+)/);let c=h?clean(h[1]):'';const nm=location.hash.match(/[#&]n=([\w-]+)/);if(nm&&unname(nm[1]))store.set('name',unname(nm[1]));if(h)history.replaceState(null,'',location.pathname);if(!c)c=clean(store.get(KEY));if(c){inp.value=(c.match(/.{1,4}/g)||[]).join('-');go(c,!!h)}
 addEventListener('hashchange',()=>{const h=location.hash.match(/[#&]c=([\w-]+)/);if(h)location.reload()});
 })();
 </script>

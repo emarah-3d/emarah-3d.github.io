@@ -18,42 +18,44 @@ main{max-width:560px;margin:0 auto}h1{font-size:27px;font-weight:800;margin:0 0 
 input{width:100%;height:56px;border-radius:12px;border:2px solid var(--line);background:#121718;color:#fff;font:700 18px/1 Montserrat,Cairo,sans-serif;padding:0 14px;color-scheme:dark}input:focus,button:focus-visible{outline:3px solid #7cc4ff;outline-offset:2px}#oc{text-align:center;letter-spacing:.05em;direction:ltr;text-transform:uppercase}
 .big{width:100%;min-height:58px;border:0;border-radius:13px;background:var(--or);color:var(--ink);font:800 19px/1.3 Cairo,sans-serif;cursor:pointer;margin-top:14px}.big.alt{background:var(--card);color:#fff;border:2px solid var(--line)}.big:disabled{opacity:.5}
 #res{margin-top:24px;background:var(--card);border-radius:18px;border-bottom:5px solid var(--or);padding:20px}#res b{display:block;font:700 30px/1.3 Montserrat,monospace;letter-spacing:.05em;direction:ltr;text-align:center}#res p{text-align:center;margin-top:6px;font-size:16px}
-#link{direction:ltr;text-align:left;word-break:break-all;font:600 14px/1.5 Montserrat,sans-serif;background:#121718;border-radius:10px;padding:10px 12px;margin-top:14px;user-select:all}
+#link{direction:ltr;text-align:left;unicode-bidi:plaintext;word-break:break-all;font:600 14px/1.5 Montserrat,sans-serif;background:#121718;border-radius:10px;padding:10px 12px;margin-top:14px;user-select:all}
 #sw{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:14px;padding:14px 16px;font-weight:700}#dot{width:16px;height:16px;border-radius:50%;background:#888;flex:none}#dot.on{background:#46c46a}#dot.off{background:#e2483b}
 ol{margin:10px 0 0;padding-inline-start:24px;color:var(--soft);font-size:16px}li{margin:4px 0}code{font:700 16px Montserrat,monospace;color:#fff;direction:ltr;unicode-bidi:isolate}#msg{min-height:28px;margin-top:10px;color:#ffb877;font-weight:700}[hidden]{display:none!important}a.big{display:grid;place-items:center;text-decoration:none}
 </style></head><body><main>
 <section id="lock"><h1>لوحة التحكم</h1><p>لصاحب المشروع فقط</p><h2><label for="oc">رمز المالك</label></h2><form><input id="oc" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24"><button class="big">دخول</button></form><div id="msg" role="status"></div></section>
 <section id="panel" hidden>
 <h1>رمز دخول جديد</h1><p>اختر، ثم أرسل الرابط. لا يفتح المشروع بدون رمز منك.</p>
+<h2><label for="nm">اسم الشخص</label></h2><input id="nm" maxlength="60" autocomplete="off" placeholder="مثال: م. أحمد خالد">
 <h2>الرابط</h2><div class="seg" data-k="page"><button data-v="qsab">المشروع كله</button><button data-v="qsab-phase1">المرحلة الأولى</button><button data-v="qsab-vr">النظارة</button></div>
 <h2>المدة</h2><div class="seg" data-k="days"><button data-v="1">يوم</button><button data-v="7">أسبوع</button><button data-v="30">شهر</button></div>
 <h2><label for="from">يبدأ من</label></h2><input id="from" type="date">
 <h2>الصلاحية</h2><div class="seg" data-k="save"><button data-v="0">مشاهدة فقط</button><button data-v="1">مشاهدة وحفظ على الجهاز</button></div>
 <div id="res" aria-live="polite"><b id="c"></b><p id="till"></p><div id="link"></div><button class="big" id="share">أرسل الرابط</button><button class="big alt" id="copy">نسخ الرابط</button></div>
-<h2>إغلاق العرض على الجميع</h2><div id="sw"><i id="dot"></i><span id="st">جارٍ التحقق</span></div>
-<ol><li>اضغط الزر، وغيّر الكلمة <code>ON</code> إلى <code>OFF</code></li><li>اضغط Commit changes، ويغلق خلال دقائق قليلة</li><li>للفتح مرة أخرى اكتب <code>ON</code></li></ol>
+<h2>من دخل؟</h2><p>كل دخول يسجل بالاسم والوقت ونوع الجهاز ورقمه. إذا ظهر الاسم نفسه برقمي جهازين، فقد فتحه من جهازين أو أرسل الرابط لغيره.</p><a class="big alt" id="log" target="_blank" rel="noopener" hidden>فتح سجل الدخول</a>
+<h2>إغلاق العرض</h2><div id="sw"><i id="dot"></i><span id="st">جارٍ التحقق</span></div>
+<ol><li>اضغط الزر، وغيّر الكلمة <code>ON</code> إلى <code>OFF</code></li><li>اضغط Commit changes، ويغلق خلال دقائق قليلة</li><li>للفتح مرة أخرى اكتب <code>ON</code></li><li>لمنع جهاز واحد فقط اترك <code>ON</code> واكتب رقم الجهاز في السطر التالي</li></ol>
 <a class="big alt" target="_blank" rel="noopener" href="https://github.com/emarah-3d/emarah-3d.github.io/edit/main/state.txt">فتح مفتاح الإغلاق</a>
 <h2>دخولك أنت</h2><p>بالمرشد وبدون مدة. لا ترسلها لأحد.</p><div class="seg" id="mine" style="margin-top:10px"><button data-p="qsab">المشروع كله</button><button data-p="qsab-phase1">المرحلة الأولى</button><button data-p="qsab-vr">النظارة</button></div>
 <button class="big alt" id="out">خروج من هذا الجهاز</button>
 </section></main>
 <script>
 (()=>{
-const S=crypto.subtle,E=new TextEncoder(),$=s=>document.querySelector(s),AB='0123456789ABCDEFGHJKMNPQRSTVWXYZ',OWN='JbVzCK+vpLg+1csvBT1b/KLLUnfFS0FezgEqjkgru8DnU7a9klHvxRL60r+wXkzIbaOGGsPd0mCm1ZExuLol+A==',LAST='2027-12-25';
+const S=crypto.subtle,E=new TextEncoder(),$=s=>document.querySelector(s),AB='0123456789ABCDEFGHJKMNPQRSTVWXYZ',OWN='0dbUNtTuw8T5WR5u/nzccyoaIzBKBMNaTSVbyw7t0VIzVlcQagcPR9otNdfFeihhHAw2ALvLgM6+KWjYzhuicA==',LAST='2027-12-25';
 const clean=c=>c.toUpperCase().replace(/O/g,'0').replace(/[IL]/g,'1').replace(/[^0-9A-Z]/g,''),dash=c=>c.match(/.{1,4}/g).join('-');
 const store={get(k){try{return localStorage.getItem(k)||''}catch{return''}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch{}}};
 const ymd=t=>new Date(t+108e5).toISOString().slice(0,10);let M=null,own='';const V={page:'qsab',days:'1',save:'0'};
 const hk=raw=>S.importKey('raw',raw,{name:'HMAC',hash:'SHA-256'},false,['sign']),mac=async(k,m)=>new Uint8Array(await S.sign('HMAC',k,m));
-async function make(){const d=$('#from').value||ymd(Date.now()),b=await mac(M,E.encode(`${V.page}|${d}|${V.days}|${V.save}`));let v=0n;for(let i=0;i<8;i++)v=v<<8n|BigInt(b[i]);v>>=4n;let c='';for(let i=11;i>=0;i--)c+=AB[Number(v>>BigInt(5*i)&31n)];
-  const u=new URL('../'+V.page+'/#c='+dash(c),location.href).href,end=Date.parse(d+'T00:00:00+03:00')+V.days*864e5-6e4,f=t=>new Date(t).toLocaleString('ar-EG',{timeZone:'Asia/Riyadh',weekday:'long',day:'numeric',month:'long'});
-  $('#c').textContent=dash(c);$('#till').textContent=end<Date.now()?'هذه المدة انتهت، اختر تاريخًا آخر':`يعمل من ${f(end-V.days*864e5+6e4)} حتى نهاية ${f(end)}`;$('#link').textContent=u;$('#share').disabled=$('#copy').disabled=end<Date.now();
+async function make(){const nm=$('#nm').value.trim(),d=$('#from').value||ymd(Date.now()),b=await mac(M,E.encode(`${V.page}|${d}|${V.days}|${V.save}`));let v=0n;for(let i=0;i<8;i++)v=v<<8n|BigInt(b[i]);v>>=4n;let c='';for(let i=11;i>=0;i--)c+=AB[Number(v>>BigInt(5*i)&31n)];
+  const u=new URL('../'+V.page+'/#c='+dash(c),location.href).href+(nm?'&n='+btoa(String.fromCharCode(...E.encode(nm))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''):''),end=Date.parse(d+'T00:00:00+03:00')+V.days*864e5-6e4,f=t=>new Date(t).toLocaleString('ar-EG',{timeZone:'Asia/Riyadh',weekday:'long',day:'numeric',month:'long'});
+  $('#c').textContent=dash(c);$('#till').textContent=end<Date.now()?'هذه المدة انتهت، اختر تاريخًا آخر':`يعمل من ${f(end-V.days*864e5+6e4)} حتى نهاية ${f(end)}`;$('#link').textContent=u;$('#share').disabled=$('#copy').disabled=end<Date.now()||!nm;if(!nm)$('#link').textContent='اكتب اسم الشخص أولًا ليظهر الرابط';
   document.querySelectorAll('.seg[data-k] button').forEach(q=>q.setAttribute('aria-pressed',V[q.parentNode.dataset.k]===q.dataset.v))}
 async function enter(code,typed){$('#msg').textContent='جارٍ التحقق';try{
   const D=await hk(await S.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:E.encode('qsab-gate-v1|control'),iterations:200000},await S.importKey('raw',E.encode(code),'PBKDF2',false,['deriveBits']),256)),b=Uint8Array.from(atob(OWN),c=>c.charCodeAt(0));
-  const k=(await mac(D,new Uint8Array([...E.encode('own|'),...b.subarray(0,16)]))).subarray(0,16),p=await S.decrypt({name:'AES-GCM',iv:new Uint8Array(12)},await S.importKey('raw',k,'AES-GCM',false,['decrypt']),b.subarray(16));M=await hk(p)}
+  const k=(await mac(D,new Uint8Array([...E.encode('own|'),...b.subarray(0,16)]))).subarray(0,16),p=await S.decrypt({name:'AES-GCM',iv:new Uint8Array(12)},await S.importKey('raw',k,'AES-GCM',false,['decrypt']),b.subarray(16));M=await hk(p.slice(0,32));const lg=new TextDecoder().decode(p.slice(32));if(lg){$('#log').href=lg;$('#log').hidden=false}}
   catch{store.set('code-control','');$('#msg').textContent=typed?'الرمز غير صحيح':'';return}
   own=code;store.set('code-control',code);$('#msg').textContent='';$('#lock').hidden=true;$('#panel').hidden=false;const i=$('#from');i.value=i.min=ymd(Date.now());i.max=LAST;make();live()}
 async function live(){try{const r=await fetch('../state.txt?t='+Date.now(),{cache:'no-store'}),on=!/^\s*OFF/i.test(await r.text());$('#dot').className=on?'on':'off';$('#st').textContent=on?'العرض مفتوح لمن معه رمز صالح':'العرض مغلق على الجميع'}catch{$('#st').textContent='لا يوجد اتصال بالإنترنت'}}
-document.querySelectorAll('.seg[data-k] button').forEach(q=>q.onclick=()=>{V[q.parentNode.dataset.k]=q.dataset.v;make()});$('#from').onchange=make;
+document.querySelectorAll('.seg[data-k] button').forEach(q=>q.onclick=()=>{V[q.parentNode.dataset.k]=q.dataset.v;make()});$('#from').onchange=$('#nm').oninput=make;
 const text=()=>`سكن موظفي القدية | Qiddiya Staff Accommodation\n${$('#link').textContent}`,flash=(b,t)=>{const o=b.textContent;b.textContent=t;setTimeout(()=>b.textContent=o,1800)};
 $('#copy').onclick=async e=>{try{await navigator.clipboard.writeText($('#link').textContent);flash(e.target,'تم النسخ')}catch{getSelection().selectAllChildren($('#link'))}};
 $('#share').onclick=async()=>{if(navigator.share)try{await navigator.share({text:text()});return}catch(e){if(e.name==='AbortError')return}open('https://wa.me/?text='+encodeURIComponent(text()),'_blank','noopener')};
