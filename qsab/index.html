@@ -263,7 +263,8 @@ async function go(code,typed){
   store.set(KEY,code);const ck=await S.importKey('raw',q.ck,'AES-GCM',false,['decrypt']);if(!q.save)await purge();
   const dec=async u=>{u=new Uint8Array(u);return S.decrypt({name:'AES-GCM',iv:u.subarray(0,12)},ck,u.subarray(12))};
   window.__Q=Object.freeze({dec,X:async u=>{const r=await fetch(u);return r.ok?new Response(await dec(await r.arrayBuffer())):r},save:q.save,owner:q.owner,me:q.me});
-  try{const js=await(await __Q.X('app.js?v='+VER)).blob(),u=URL.createObjectURL(new Blob([js],{type:'text/javascript'}));document.querySelector('#gate').hidden=true;await import(u);URL.revokeObjectURL(u)}catch(e){console.error(e);document.querySelector('#gate').hidden=false;tell('تعذر الاتصال. تأكد من الإنترنت ثم حاول مرة أخرى','No connection. Check the internet and try again');return}
+  let u;try{u=URL.createObjectURL(new Blob([await(await __Q.X('app.js?v='+VER)).blob()],{type:'text/javascript'}))}catch(e){console.error(e);tell('تعذر الاتصال. تأكد من الإنترنت ثم حاول مرة أخرى','No connection. Check the internet and try again');return}
+  document.querySelector('#gate').hidden=true;try{await import(u)}catch(e){console.error(e);return}URL.revokeObjectURL(u);
   let miss=0;if(!q.owner)setInterval(async()=>{const s=await state();miss=s?0:miss+1;if(s?refuse(q,s):q.save?refuse(q,null):miss>5)location.reload()},60000)}
 document.querySelector('#gate form').onsubmit=e=>{e.preventDefault();const c=clean(inp.value);if(c.length<12){tell('الرمز 12 حرفًا ورقمًا','The code has 12 characters');return}go(c,true)};
 if(!S){tell('هذا المتصفح لا يدعم العرض الآمن','This browser cannot open the secured page');btn.disabled=true;return}
