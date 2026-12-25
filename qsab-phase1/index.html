@@ -104,6 +104,9 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #top button{pointer-events:auto;background:var(--panel);border-radius:12px;min-height:46px;padding:4px 14px;font-weight:700;font-size:15px;line-height:1.2}
 #top button[aria-pressed=true]{box-shadow:inset 0 -3px var(--accent)}
 #top .en{display:block;font-size:11.5px;font-weight:600;color:var(--soft)}
+#lbar{position:fixed;z-index:3;left:50%;transform:translateX(-50%);top:calc(68px + env(safe-area-inset-top));width:min(320px,76vw);padding:9px 12px 7px;border-radius:12px;background:var(--panel);pointer-events:none;direction:ltr}
+#lbar b{display:block;min-height:26px;font-size:18px;font-weight:800;text-align:center;direction:rtl}#lbar i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,#1a1f61,#0d73bf 25%,#1aad61 50%,#fad42e 75%,#e6381f)}
+#lbar p{margin:3px 0 0;display:flex;justify-content:space-between;font:600 12px Montserrat,sans-serif;color:var(--soft)}
 #modes{position:fixed;z-index:4;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;background:var(--panel);border-radius:16px;padding:4px;max-width:calc(100vw - 20px)}
 #modes button{min-height:52px;padding:4px clamp(10px,3.6vw,22px);border-radius:12px;font-weight:700;font-size:16px;line-height:1.2;white-space:nowrap}
 #modes button[aria-pressed=true]{background:var(--accent);color:#1c1206}
@@ -117,11 +120,14 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 <div id="top" hidden>
  <button id="names" aria-pressed="true">الأسماء<span class="en">Names</span></button>
  <button id="meas" aria-pressed="false">قياس<span class="en">Measure</span></button>
+ <button id="night" aria-pressed="false">ليل<span class="en">Night</span></button>
+ <button id="lmap" aria-pressed="false" hidden>خريطة الإضاءة<span class="en">Light map</span></button>
  <button id="photo" hidden>صورة<span class="en">Photo</span></button>
  <button id="man" aria-pressed="false" hidden>المرشد<span class="en">Guide</span></button>
  <button id="help">مساعدة<span class="en">Help</span></button>
  <button id="full">ملء الشاشة<span class="en">Full screen</span></button>
 </div>
+<div id="lbar" hidden><b id="lval"></b><i></i><p><span>0.5</span><span>2</span><span>8</span><span>32</span><span>128 lux</span></p></div>
 <div id="hint" class="off"></div>
 <div id="shot" hidden><img alt="الصورة | Photo"><div><button class="go" data-k="save">حفظ<span class="en">Save</span></button><button data-k="send">إرسال<span class="en">Send</span></button><button data-k="x">إغلاق<span class="en">Close</span></button></div></div>
 <div id="stick" hidden aria-hidden="true"><i></i></div>
@@ -186,7 +192,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #guide header{display:flex;justify-content:space-between;align-items:center;max-width:760px;margin:0 auto}#guide header button{min-width:72px;min-height:46px;border-radius:10px;background:rgba(255,255,255,.14);font-weight:700}
 #guide h2{margin:0;font-size:23px;font-weight:800}#guide section{max-width:760px;margin:18px auto 0}#guide h3{margin:0 0 4px;font-size:18px;font-weight:800;color:#ffc48a}#guide h3 .en{font-size:14px;margin-right:10px;color:var(--soft)}
 #guide dl{margin:0;display:grid;grid-template-columns:minmax(104px,auto) 1fr;gap:0 16px}#guide dt,#guide dd{margin:0;padding:8px 0;border-top:1px solid rgba(255,255,255,.12);font-size:15.5px;line-height:1.5}#guide dt{font-weight:800}#guide dd{color:#ece8df}#guide dd .en{display:block;font-size:13px;color:var(--soft);text-align:right}
-@media(max-width:520px){#top button{padding:4px 9px;font-size:13.5px;white-space:nowrap}#top{gap:6px}#top.many{display:grid;grid-template-columns:repeat(4,1fr)}#top.many button{padding:4px 3px}#top.many~#off{top:calc(122px + env(safe-area-inset-top))}}
+@media(max-width:520px){#top button{padding:4px 9px;font-size:13.5px;white-space:nowrap}#top{gap:6px}#top.many{display:grid;grid-template-columns:repeat(4,1fr)}#top.many button{padding:4px 3px}#top.many~#off,#top.many~#lbar{top:calc(122px + env(safe-area-inset-top))}}
 #shot{position:fixed;inset:0;z-index:14;background:rgba(10,12,13,.9);display:grid;grid-template-rows:1fr auto;gap:14px;padding:calc(16px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));justify-items:center}#shot[hidden]{display:none}#shot img{max-width:100%;max-height:100%;min-height:0;object-fit:contain;border-radius:10px;align-self:center}#shot div{display:flex;gap:10px;width:100%;max-width:560px}#shot button{flex:1;min-height:54px;border-radius:13px;background:var(--panel);font-weight:800;font-size:16.5px;line-height:1.25}#shot button.go{background:var(--accent);color:#1c1206}#shot .en{display:block;font-size:12px;font-weight:600;opacity:.8}
 @media(max-height:480px){#mbar{top:64px;left:auto;right:12px;transform:none;width:330px;padding:8px 10px;gap:6px}#mbar .row button{min-height:38px}}
 </style>
@@ -208,6 +214,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <dt>عرض حر</dt><dd>إصبع للدوران، وإصبعان للتحريك والتقريب، ونقرتان للاقتراب.<span class="en">One finger turns, two fingers move and zoom, double-tap gets closer.</span></dd>
   <dt>تجول</dt><dd>العصا للمشي، واسحب الشاشة للنظر حولك.<span class="en">Stick to walk, drag to look around.</span></dd>
   <dt>داخل المباني</dt><dd>امشِ نحو الباب فيُفتح تلقائيًا، أو اختر مكانًا داخليًا من «المناظر». وللانتقال بين الأدوار: اصعد الدرج أو استخدم السهمين.<span class="en">Walk to a door and it opens, or pick an inside place from Views. Take the stairs or use the floor arrows.</span></dd>
+  <dt>الليل</dt><dd>زر «ليل» يعرض المشروع بإضاءته الليلية، محسوبة من أعمدة الإنارة والكشافات الموجودة في التصميم.<span class="en">Night shows the project under its own designed lighting.</span></dd>
   <dt>الجولة</dt><dd>جولة جاهزة، ويمكنك إيقافها أو الانتقال بين محطاتها.<span class="en">A ready tour you can pause or skip through.</span></dd></dl></section>
 </div>
 <div id="card" hidden></div>
@@ -240,7 +247,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </form></div>
 <script>
 (()=>{
-const PAGE='qsab-phase1',VER='2c76e6879ab2',DB='qsab-phase1',KEY='code-'+PAGE,S=window.isSecureContext&&crypto.subtle,E=new TextEncoder(),$=s=>document.querySelector('#gate '+s),out=$('output'),inp=$('input'),btn=$('button');
+const PAGE='qsab-phase1',VER='01e3e5a8d9a6',DB='qsab-phase1',KEY='code-'+PAGE,S=window.isSecureContext&&crypto.subtle,E=new TextEncoder(),$=s=>document.querySelector('#gate '+s),out=$('output'),inp=$('input'),btn=$('button');
 const store={get(k){try{return localStorage.getItem(k)||''}catch{return''}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch{}}};store.set('qsab-me','');
 const tell=(ar,en)=>{out.textContent=ar;const s=document.createElement('span');s.lang='en';s.dir='ltr';s.textContent=en;out.append(s)};
 const DEV=(()=>{let d=store.get('dev');if(!/^[A-Z2-9]{4}$/.test(d)){d=[...crypto.getRandomValues(new Uint8Array(4))].map(v=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[v%31]).join('');store.set('dev',d)}return d})();
