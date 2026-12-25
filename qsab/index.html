@@ -246,7 +246,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </form></div>
 <script>
 (()=>{
-const PAGE='qsab',VER='3b0672876fb0',DB='qsab',KEY='code-'+PAGE,S=window.isSecureContext&&crypto.subtle,E=new TextEncoder(),$=s=>document.querySelector('#gate '+s),out=$('output'),inp=$('input'),btn=$('button');
+const PAGE='qsab',VER='4ee860f28267',DB='qsab',KEY='code-'+PAGE,S=window.isSecureContext&&crypto.subtle,E=new TextEncoder(),$=s=>document.querySelector('#gate '+s),out=$('output'),inp=$('input'),btn=$('button');
 const store={get(k){try{return localStorage.getItem(k)||''}catch{return''}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch{}}};store.set('qsab-me','');
 const tell=(ar,en)=>{out.textContent=ar;const s=document.createElement('span');s.lang='en';s.dir='ltr';s.textContent=en;out.append(s)};
 const DEV=(()=>{let d=store.get('dev');if(!/^[A-Z2-9]{4}$/.test(d)){d=[...crypto.getRandomValues(new Uint8Array(4))].map(v=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[v%31]).join('');store.set('dev',d)}return d})();
@@ -273,13 +273,15 @@ async function purge(){          // nothing stays on a device that may only look
 const refuse=(q,s)=>{const now=s?s.now:Math.max(Date.now(),+store.get('seen')||0);if(s)store.set('seen',String(s.now));
   if(q.owner)return null;if(!s&&!q.save)return['يحتاج إلى اتصال بالإنترنت','An internet connection is needed'];if(s&&!s.on)return['العرض مغلق حاليًا','The presentation is closed at the moment'];if(s&&s.no.includes(DEV))return['هذا الجهاز غير مصرح له بالدخول','This device is not allowed in'];
   if(now<q.from)return['يبدأ الرمز يوم '+day(q.from),'This code starts on '+dayE(q.from)];if(now>q.to)return['انتهت صلاحية الرمز','This code has expired'];return null};
-async function go(code,typed){
-  btn.disabled=true;tell('جارٍ التحقق','Checking');let q,s;
-  try{[q,s]=await Promise.all([unlock(code),state()])}catch(e){console.warn(e);btn.disabled=false;tell('تعذر الاتصال. تأكد من الإنترنت ثم حاول مرة أخرى','No connection. Check the internet and try again');return}
-  btn.disabled=false;if(!q){store.set(KEY,'');await purge();tell(typed?'الرمز غير صحيح':'الرمز لم يعد يعمل',typed?'That code is not right':'This code no longer works');return}
+let busy=false;const go=async(code,typed)=>{          // one start only: a second press while it loads must not open the project twice
+  if(busy)return;busy=true;btn.disabled=inp.disabled=true;let up=false;try{up=await start(code,typed)}finally{if(!up){busy=false;btn.disabled=inp.disabled=false}}};
+async function start(code,typed){
+  tell('جارٍ التحقق','Checking');let q,s;
+  try{[q,s]=await Promise.all([unlock(code),state()])}catch(e){console.warn(e);tell('تعذر الاتصال. تأكد من الإنترنت ثم حاول مرة أخرى','No connection. Check the internet and try again');return}
+  if(!q){store.set(KEY,'');await purge();tell(typed?'الرمز غير صحيح':'الرمز لم يعد يعمل',typed?'That code is not right':'This code no longer works');return}
   const no=refuse(q,s);if(no){if(s&&s.now>q.to){store.set(KEY,'');await purge()}tell(...no);return}
   if(!q.owner&&!store.get('name')){const n=$('#name').value.trim();if(n.length<3){$('#who').hidden=false;tell('اكتب اسمك للدخول','Type your name to enter');$('#name').focus();return}store.set('name',n.slice(0,60))}
-  store.set(KEY,code);const ck=await S.importKey('raw',q.ck,'AES-GCM',false,['decrypt']);if(!q.save)await purge();
+  tell('جارٍ التحميل','Loading');store.set(KEY,code);const ck=await S.importKey('raw',q.ck,'AES-GCM',false,['decrypt']);if(!q.save)await purge();
   const dec=async u=>{u=new Uint8Array(u);return S.decrypt({name:'AES-GCM',iv:u.subarray(0,12)},ck,u.subarray(12))};
   window.__Q=Object.freeze({dec,X:async u=>{const r=await fetch(u);return r.ok?new Response(await dec(await r.arrayBuffer())):r},save:q.save,owner:q.owner,me:q.me});
   if(!q.save){             // look only: the visitor's name stays over the picture, and a computer hides it when the page loses the focus
@@ -289,8 +291,8 @@ async function go(code,typed){
       const hide=()=>k.style.display='grid',show=()=>k.style.display='none';addEventListener('blur',hide);document.addEventListener('visibilitychange',()=>{if(document.hidden)hide()});addEventListener('focus',show);k.onclick=show;addEventListener('keydown',e=>{if(e.key==='PrintScreen'||e.metaKey&&e.shiftKey)hide()});addEventListener('keyup',e=>{if(e.key==='PrintScreen'){hide();try{navigator.clipboard.writeText('')}catch{}}})}}
   if(!q.owner)(async()=>{try{const l=JSON.parse(await(await __Q.X('log.bin?v='+VER)).text());if(l.u){await note(l);addEventListener('online',()=>note(l))}}catch(e){console.warn(e)}})();
   let u;try{u=URL.createObjectURL(new Blob([await(await __Q.X('app.js?v='+VER)).blob()],{type:'text/javascript'}))}catch(e){console.error(e);tell('تعذر الاتصال. تأكد من الإنترنت ثم حاول مرة أخرى','No connection. Check the internet and try again');return}
-  document.querySelector('#gate').hidden=true;try{await import(u)}catch(e){console.error(e);return}URL.revokeObjectURL(u);
-  let miss=0;if(!q.owner)setInterval(async()=>{const s=await state();miss=s?0:miss+1;if(s?refuse(q,s):q.save?refuse(q,null):miss>5)location.reload()},60000)}
+  document.querySelector('#gate').hidden=true;try{await import(u)}catch(e){console.error(e);return true}URL.revokeObjectURL(u);
+  let miss=0;if(!q.owner)setInterval(async()=>{const s=await state();miss=s?0:miss+1;if(s?refuse(q,s):q.save?refuse(q,null):miss>5)location.reload()},60000);return true}
 document.querySelector('#gate form').onsubmit=e=>{e.preventDefault();const c=clean(inp.value);if(c.length<12){tell('الرمز 12 حرفًا ورقمًا','The code has 12 characters');return}go(c,true)};
 if(!S){tell('هذا المتصفح لا يدعم العرض الآمن','This browser cannot open the secured page');btn.disabled=true;return}
 const h=location.hash.match(/[#&]c=([\w-]+)/);let c=h?clean(h[1]):'';const nm=location.hash.match(/[#&]n=([\w-]+)/);if(nm&&unname(nm[1]))store.set('name',unname(nm[1]));if(h)history.replaceState(null,'',location.pathname);if(!c)c=clean(store.get(KEY));if(c){inp.value=(c.match(/.{1,4}/g)||[]).join('-');go(c,!!h)}
