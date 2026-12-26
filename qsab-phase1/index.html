@@ -127,6 +127,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
  <button id="vid">فيديو<span class="en">Video</span></button>
  <button id="man" aria-pressed="false" hidden>المرشد<span class="en">Guide</span></button>
  <button id="time" aria-pressed="false">الوقت<span class="en">Time</span></button>
+ <button id="rainb" aria-pressed="false">المطر<span class="en">Rain</span></button>
  <button id="loc" aria-pressed="false">موقعي<span class="en">My place</span></button>
  <button id="help">مساعدة<span class="en">Help</span></button>
  <button id="full">ملء الشاشة<span class="en">Full screen</span></button>
@@ -148,6 +149,16 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
  <div class="row q" id="dday"><button aria-pressed="true">اليوم<span class="en">Today</span></button><button>21 مارس<span class="en">21 Mar</span></button><button>21 يونيو<span class="en">21 Jun</span></button><button>21 ديسمبر<span class="en">21 Dec</span></button></div>
  <div class="row"><button id="dplay" class="go">تشغيل اليوم<span class="en">Play the day</span></button><button id="dend">إغلاق<span class="en">Close</span></button></div>
 </div>
+<div id="wet" hidden>
+ <div class="l"><span class="ck"><b id="wclock">0</b><i>دقيقة<span class="en">min</span></i></span><span id="wfall"></span></div>
+ <input id="wseek" type="range" min="0" max="120" step=".25" value="0" aria-label="زمن العاصفة بالدقائق | Minutes of the storm">
+ <div id="wnum"><div><b>0</b><span>مياه على الأرض<span class="en">Water on the ground</span></span></div><div><b>0</b><span>أعمق من 5 سم<span class="en">Deeper than 5 cm</span></span></div><div><b>0</b><span>تدخل المصارف<span class="en">Into the gratings</span></span></div></div>
+ <div class="row q" id="wst"><button>عاصفة 20 سنة<span class="en">20-year storm</span></button><button>عاصفة 100 سنة<span class="en">100-year storm</span></button></div>
+ <div class="row q" id="wcb"><button>المصارف الحالية<span class="en">Existing gratings</span></button><button>مع المصارف المقترحة<span class="en">With the proposed ones</span></button></div>
+ <div class="row g" id="wgo"><span>أكبر التجمعات<span class="en">Largest ponds</span></span><button>1</button><button>2</button><button>3</button></div>
+ <div id="wkey"><i></i><div><span>0</span><span>5</span><span>15</span><span>30</span><span>50 سم cm</span></div></div>
+ <div class="row"><button id="wplay" class="go">تشغيل<span class="en">Play</span></button><button id="wcol" aria-pressed="false">ألوان العمق<span class="en">Depth colours</span></button><button id="wsnd" aria-pressed="false">الصوت<span class="en">Sound</span></button><button id="wend">إغلاق<span class="en">Close</span></button></div>
+</div>
 <div id="here" hidden></div>
 <style>
 body:not(.own) #vid{display:none}#rec{position:fixed;z-index:6;top:var(--tb,68px);inset-inline-start:max(12px,env(safe-area-inset-right));width:min(384px,calc(100vw - 24px));max-height:calc(100dvh - var(--tb,68px) - 12px);overflow:auto;padding:10px 12px 12px;border-radius:14px;background:rgba(22,26,28,.95);line-height:1.35}#rec[hidden]{display:none}
@@ -162,8 +173,17 @@ body:not(.cansun) #time{display:none}#top #time[aria-pressed=true]{box-shadow:in
 #day.run #dgo,#day.run #dday{display:none}
 @media (max-width:560px){#day #dsun .en,#day #dday{display:none}#day button{min-height:42px}#day input{height:30px}}
 @media (max-height:560px){#day{width:min(330px,46vw)}#day .q,#day .s{display:none}}
+body:not(.canrain) #rainb{display:none}#top #rainb[aria-pressed=true]{box-shadow:inset 0 -3px var(--accent)}.rain #here{display:none}
+#wet{position:fixed;z-index:3;top:var(--tb,68px);inset-inline-start:max(12px,env(safe-area-inset-right));width:min(384px,calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)));padding:8px 12px 10px;border-radius:14px;background:var(--panel);line-height:1.35}#wet[hidden],.m #wet{display:none}
+#wet .l{display:flex;justify-content:space-between;align-items:center;gap:4px 12px;font-weight:700;font-size:14px}#wet .l .en,#wet i .en{font-size:11.5px;font-weight:600;color:var(--soft)}#wet #wfall{text-align:start}#wet #wfall .en{display:block;margin:0}#wet .ck{display:flex;align-items:center;gap:8px;white-space:nowrap}#wet .ck i{font-style:normal;font-size:13px;line-height:1.15}#wet .ck i .en{display:block;margin:0}#wet #wclock{font:700 30px/1 Montserrat,sans-serif;font-variant-numeric:tabular-nums;color:#fff;min-width:52px;text-align:center}
+#wet input{width:100%;height:32px;margin:2px 0;accent-color:var(--accent);direction:ltr}#wnum{display:flex;gap:6px}#wnum>div{flex:1 1 0;min-width:0;padding:5px 7px 6px;border-radius:10px;background:rgba(255,255,255,.08);font-size:12px;font-weight:600;line-height:1.25}#wnum b{display:block;font-size:17px;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}#wnum .en{display:block;margin:0;font-size:10.5px;color:var(--soft)}
+#wet .row{display:flex;gap:5px;margin-top:6px}#wet button{flex:1 1 0;min-width:0;min-height:44px;padding:3px 4px;border-radius:10px;background:rgba(255,255,255,.13);font-weight:700;font-size:13.5px;line-height:1.2;text-align:center}#wet button .en{display:block;font-size:10.5px;font-weight:600;color:var(--soft);margin:0}#wet .q button{background:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}#wet .q button[aria-pressed=true],#wet #wcol[aria-pressed=true],#wet #wsnd[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--accent)}#wet button.go{background:var(--accent);color:#1c1206}#wet button.go .en{color:inherit}
+#wet .g{align-items:center}#wet .g>span{flex:1.6 1 0;font-size:13px;font-weight:700;line-height:1.2}#wet .g>span .en{display:block;margin:0;font-size:10.5px;font-weight:600;color:var(--soft)}#wet .g button{min-height:40px;font-family:Montserrat,sans-serif;font-size:15px}
+#wkey{margin-top:8px;direction:ltr}#wkey[hidden]{display:none}#wkey i{display:block;height:9px;border-radius:5px;background:linear-gradient(90deg,#99def9,#2194f2 25%,#123dbd 50%,#7a1a99 75%,#e01a47)}#wkey div{display:flex;justify-content:space-between;font-size:11px;font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums}
+@media (max-width:560px){#wst .en,#wcb .en,#wnum .en,#wgo .en{display:none!important}#wet button,#wet .g button{min-height:38px}#wet input{height:26px}#wet.run #wst,#wet.run #wgo,#wet.run #wnum,#wet.run #wkey div{display:none!important}}
+@media (max-height:560px){#wet{width:min(330px,46vw)}#wst,#wkey,#wgo,#wnum .en{display:none!important}}
 body:not(.canloc) #loc{display:none}#top #loc[aria-pressed=true]{box-shadow:inset 0 -3px #5aa2f5}
-body:not(.own) #guide .vd,body:not(.cansun) #guide .tm{display:none}#guide .lc{display:none}.canloc #guide .lc{display:block}
+body:not(.own) #guide .vd,body:not(.cansun) #guide .tm{display:none}body:not(.canrain) #guide .rn{display:none}#guide .lc{display:none}.canloc #guide .lc{display:block}
 #here{position:fixed;z-index:3;top:var(--tb,68px);inset-inline-start:max(12px,env(safe-area-inset-right));width:min(400px,calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)));padding:8px 12px 9px;border-radius:14px;background:var(--panel);line-height:1.35}#here[hidden]{display:none}
 #here .l{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:10px;margin:0 0 3px;font-weight:700;font-size:14.5px}#here .b{font-weight:800;font-size:16px}#here .l .en{font-size:12px;font-weight:600;color:var(--soft)}
 #here .xy{direction:ltr;font:600 13.5px Montserrat,sans-serif;font-variant-numeric:tabular-nums;color:#fff}#here .xy i{font-style:normal;color:#8fc2ff}
@@ -259,6 +279,7 @@ body:not(.own) #guide .vd,body:not(.cansun) #guide .tm{display:none}#guide .lc{d
   <dt>تجول</dt><dd>العصا للمشي، واسحب الشاشة للنظر حولك.<span class="en">Stick to walk, drag to look around.</span></dd>
   <dt class="vd">فيديو</dt><dd class="vd">لصاحب المشروع فقط: يصدّر الجولة أو نسخة مختصرة أو يومًا كاملًا ملف MP4.<span class="en">For the owner only: exports the tour, a short film or a whole day as an MP4 file.</span></dd>
   <dt class="tm">الوقت</dt><dd class="tm">حركة الشمس والظل الحقيقية في موقع المشروع من الشروق إلى الليل. حرّك المؤشر أو اضغط «تشغيل اليوم»، واختر التاريخ.<span class="en">The real sun and shadows on this site from sunrise to night. Move the slider or press Play the day, and choose a date.</span></dd>
+  <dt class="rn">المطر</dt><dd class="rn">عاصفة تصميم الشبكة على مناسيب الموقع الحقيقية، وحركة المياه حتى مصارف الأمطار، والفرق بعد إضافة المصارف المقترحة.<span class="en">The design storm on the real levels of the site: where the water runs, and what the proposed gratings change.</span></dd>
   <dt class="lc">موقعي</dt><dd class="lc">وأنت في الموقع، اضغط «موقعي» من الهاتف فترى مكانك الحقيقي داخل المشروع، ويدور العرض مع اتجاه الهاتف. ومن الكمبيوتر حدد مكانك على الشاشة. الدقة عادةً من 3 إلى 5 أمتار، ولا تغني عن الرفع المساحي. وموقعك لا يغادر جهازك.<span class="en">On site, press My place on your phone to see where you stand in the project. On a computer, pick your place on the screen. Usually within 3 to 5 m, not for setting out. Your location stays on this device.</span></dd>
   <dt>داخل المباني</dt><dd>امشِ نحو الباب فيُفتح تلقائيًا، أو اختر مكانًا داخليًا من «المناظر». وللانتقال بين الأدوار: اصعد الدرج أو استخدم السهمين.<span class="en">Walk to a door and it opens, or pick an inside place from Views. Take the stairs or use the floor arrows.</span></dd>
   <dt>الليل</dt><dd>زر «ليل» يعرض المشروع بإضاءته الليلية، محسوبة من أعمدة الإنارة والكشافات الموجودة في التصميم.<span class="en">Night shows the project under its own designed lighting.</span></dd>
@@ -294,7 +315,7 @@ body:not(.own) #guide .vd,body:not(.cansun) #guide .tm{display:none}#guide .lc{d
 </form></div>
 <script>
 (()=>{
-const PAGE='qsab-phase1',VER='542fc6f498b3',DB='qsab-phase1',KEY='code-'+PAGE,S=window.isSecureContext&&crypto.subtle,E=new TextEncoder(),$=s=>document.querySelector('#gate '+s),out=$('output'),inp=$('input'),btn=$('button');
+const PAGE='qsab-phase1',VER='857bf442139e',DB='qsab-phase1',KEY='code-'+PAGE,S=window.isSecureContext&&crypto.subtle,E=new TextEncoder(),$=s=>document.querySelector('#gate '+s),out=$('output'),inp=$('input'),btn=$('button');
 const store={get(k){try{return localStorage.getItem(k)||''}catch{return''}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch{}}};store.set('qsab-me','');
 const tell=(ar,en)=>{out.textContent=ar;const s=document.createElement('span');s.lang='en';s.dir='ltr';s.textContent=en;out.append(s)};
 const DEV=(()=>{let d=store.get('dev');if(!/^[A-Z2-9]{4}$/.test(d)){d=[...crypto.getRandomValues(new Uint8Array(4))].map(v=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[v%31]).join('');store.set('dev',d)}return d})();
