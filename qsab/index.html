@@ -122,15 +122,46 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
  <button id="night" aria-pressed="false">ليل<span class="en">Night</span></button>
  <button id="lmap" aria-pressed="false" hidden>خريطة الإضاءة<span class="en">Light map</span></button>
  <button id="photo" hidden>صورة<span class="en">Photo</span></button>
+ <button id="vid">فيديو<span class="en">Video</span></button>
  <button id="man" aria-pressed="false" hidden>المرشد<span class="en">Guide</span></button>
+ <button id="time" aria-pressed="false">الوقت<span class="en">Time</span></button>
  <button id="loc" aria-pressed="false">موقعي<span class="en">My place</span></button>
  <button id="help">مساعدة<span class="en">Help</span></button>
  <button id="full">ملء الشاشة<span class="en">Full screen</span></button>
 </div>
+<div id="rec" hidden>
+ <div class="h">تصدير فيديو<span class="en">Export a film</span></div>
+ <div id="recq"><button>نسخة الإدارة المختصرة<span class="en">Short film for management</span><i></i></button><button>الجولة الكاملة<span class="en">The complete tour</span><i></i></button><button>يوم كامل من مكانك: الشمس والظل<span class="en">A whole day from where you are</span><i></i></button><button>تجولك أنت<span class="en">Your own walk</span><i></i></button></div>
+ <div class="row" id="reck"><button>1080p<span class="en">جودة عالية</span></button><button>720p<span class="en">للواتساب</span></button><button id="recu" aria-pressed="true">موسيقى<span class="en">Music</span></button></div>
+ <div class="n" id="recs"></div>
+ <div id="recb"><i></i></div><div class="n" id="recm"></div>
+ <div class="row"><button id="recgo" class="go"></button><button id="recx">إغلاق<span class="en">Close</span></button></div>
+</div>
+<div id="recp" hidden><i></i><b>0:00</b><button>إيقاف وحفظ<span class="en">Stop and save</span></button></div>
+<div id="day" hidden>
+ <div class="l"><b id="dclock">12:00</b><span id="dpart"></span></div>
+ <input id="dseek" type="range" min="0" max="1435" step="5" value="720" aria-label="ساعة اليوم | Time of day">
+ <div class="l s" id="dsun"></div>
+ <div class="row" id="dgo"><button>شروق<span class="en">Sunrise</span></button><button>ظهر<span class="en">Noon</span></button><button>عصر<span class="en">Afternoon</span></button><button>غروب<span class="en">Sunset</span></button><button>ليل<span class="en">Night</span></button></div>
+ <div class="row q" id="dday"><button aria-pressed="true">اليوم<span class="en">Today</span></button><button>21 مارس<span class="en">21 Mar</span></button><button>21 يونيو<span class="en">21 Jun</span></button><button>21 ديسمبر<span class="en">21 Dec</span></button></div>
+ <div class="row"><button id="dplay" class="go">تشغيل اليوم<span class="en">Play the day</span></button><button id="dend">إغلاق<span class="en">Close</span></button></div>
+</div>
 <div id="here" hidden></div>
 <style>
+body:not(.own) #vid{display:none}#rec{position:fixed;z-index:6;top:var(--tb,68px);inset-inline-start:max(12px,env(safe-area-inset-right));width:min(384px,calc(100vw - 24px));max-height:calc(100dvh - var(--tb,68px) - 12px);overflow:auto;padding:10px 12px 12px;border-radius:14px;background:rgba(22,26,28,.95);line-height:1.35}#rec[hidden]{display:none}
+#rec .h{font-weight:800;font-size:17px}#rec .en{font-size:11.5px;font-weight:600;color:var(--soft)}#rec .h .en{margin:0 8px}#recq{display:grid;gap:6px;margin-top:8px}#rec button{min-height:46px;padding:5px 10px;border-radius:10px;background:rgba(255,255,255,.1);font-weight:700;font-size:14.5px;line-height:1.25}#recq button{display:grid;grid-template-columns:1fr auto;text-align:start;align-items:center}#recq .en{grid-row:2;text-align:right}#recq i{grid-row:1/3;grid-column:2;font:700 15px Montserrat,sans-serif;font-variant-numeric:tabular-nums}
+#rec button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--accent)}#rec .row{display:flex;gap:6px;margin-top:8px}#rec .row button{flex:1 1 0;text-align:center}#rec .row .en{display:block}#rec .n{margin-top:7px;font-size:13.5px;font-weight:700}#rec .n .en{display:block}#recb{height:7px;border-radius:4px;background:rgba(255,255,255,.16);overflow:hidden;margin-top:8px;display:none}#recb i{display:block;height:100%;width:0;background:var(--accent)}#rec button.go{background:var(--accent);color:#1c1206}#rec button.go .en{color:inherit}
+body.rec #top,body.rec #modes,body.rec #day,body.rec #here,body.rec #tour,body.rec #cap,body.rec #labels,body.rec #stick,body.rec #floor,body.rec #lift,body.rec #card,body.rec #list,body.rec #hint{display:none!important}body.rec #gl{object-fit:contain;background:#000}body.rec #rec{top:auto;bottom:14px}body.rec #recq,body.rec #reck,body.rec #recs,body.rec #recgo,body.rec #rec .h{display:none}body.rec #recb{display:block}
+#recp{position:fixed;z-index:6;left:50%;transform:translateX(-50%);top:var(--tb,68px);display:flex;align-items:center;gap:12px;padding:7px 8px 7px 16px;border-radius:14px;background:rgba(22,26,28,.92);direction:ltr}#recp[hidden]{display:none}#recp i{width:13px;height:13px;border-radius:50%;background:#e5392f}#recp b{font:700 19px Montserrat,sans-serif;font-variant-numeric:tabular-nums;min-width:52px}#recp button{min-height:44px;padding:4px 14px;border-radius:10px;background:var(--accent);color:#1c1206;font-weight:700;font-size:14.5px;line-height:1.2}#recp .en{display:block;font-size:11px}
+body:not(.cansun) #time{display:none}#top #time[aria-pressed=true]{box-shadow:inset 0 -3px var(--accent)}.sun #here{display:none}.sun #night{display:none}
+#day{position:fixed;z-index:3;top:var(--tb,68px);inset-inline-start:max(12px,env(safe-area-inset-right));width:min(384px,calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)));padding:8px 12px 10px;border-radius:14px;background:var(--panel);line-height:1.35}#day[hidden],.m #day{display:none}
+#day .l{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap;font-weight:700;font-size:15px}#day .l .en{font-size:12px;font-weight:600;color:var(--soft);margin:0 7px}#day .s{font-size:12.5px;display:grid;justify-content:stretch}#day .s .en{margin:0;font-size:11.5px}#day #dclock{font:700 25px/1.1 Montserrat,sans-serif;font-variant-numeric:tabular-nums;color:#fff}
+#day input{width:100%;height:34px;margin:2px 0;accent-color:var(--accent);direction:ltr}#day .row{display:flex;gap:5px;margin-top:6px}#day button{flex:1 1 0;min-width:0;min-height:44px;padding:3px 2px;border-radius:10px;background:rgba(255,255,255,.13);font-weight:700;font-size:13.5px;line-height:1.2;text-align:center}#day button .en{display:block;font-size:10.5px;font-weight:600;color:var(--soft)}#day .q button{background:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}#day .q button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--accent)}#day button.go{background:var(--accent);color:#1c1206}#day button.go .en{color:inherit}
+#day.run #dgo,#day.run #dday{display:none}
+@media (max-width:560px){#day #dsun .en,#day #dday{display:none}#day button{min-height:42px}#day input{height:30px}}
+@media (max-height:560px){#day{width:min(330px,46vw)}#day .q,#day .s{display:none}}
 body:not(.canloc) #loc{display:none}#top #loc[aria-pressed=true]{box-shadow:inset 0 -3px #5aa2f5}
-#guide .lc{display:none}.canloc #guide .lc{display:block}
+body:not(.own) #guide .vd,body:not(.cansun) #guide .tm{display:none}#guide .lc{display:none}.canloc #guide .lc{display:block}
 #here{position:fixed;z-index:3;top:var(--tb,68px);inset-inline-start:max(12px,env(safe-area-inset-right));width:min(400px,calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)));padding:8px 12px 9px;border-radius:14px;background:var(--panel);line-height:1.35}#here[hidden]{display:none}
 #here .l{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:10px;margin:0 0 3px;font-weight:700;font-size:14.5px}#here .b{font-weight:800;font-size:16px}#here .l .en{font-size:12px;font-weight:600;color:var(--soft)}
 #here .xy{direction:ltr;font:600 13.5px Montserrat,sans-serif;font-variant-numeric:tabular-nums;color:#fff}#here .xy i{font-style:normal;color:#8fc2ff}
@@ -224,6 +255,8 @@ body:not(.canloc) #loc{display:none}#top #loc[aria-pressed=true]{box-shadow:inse
  <section><h3>التنقل<span class="en">Moving around</span></h3><dl>
   <dt>عرض حر</dt><dd>إصبع للدوران، وإصبعان للتحريك والتقريب، ونقرتان للاقتراب.<span class="en">One finger turns, two fingers move and zoom, double-tap gets closer.</span></dd>
   <dt>تجول</dt><dd>العصا للمشي، واسحب الشاشة للنظر حولك.<span class="en">Stick to walk, drag to look around.</span></dd>
+  <dt class="vd">فيديو</dt><dd class="vd">لصاحب المشروع فقط: يصدّر الجولة أو نسخة مختصرة أو يومًا كاملًا ملف MP4.<span class="en">For the owner only: exports the tour, a short film or a whole day as an MP4 file.</span></dd>
+  <dt class="tm">الوقت</dt><dd class="tm">حركة الشمس والظل الحقيقية في موقع المشروع من الشروق إلى الليل. حرّك المؤشر أو اضغط «تشغيل اليوم»، واختر التاريخ.<span class="en">The real sun and shadows on this site from sunrise to night. Move the slider or press Play the day, and choose a date.</span></dd>
   <dt class="lc">موقعي</dt><dd class="lc">وأنت في الموقع، اضغط «موقعي» من الهاتف فترى مكانك الحقيقي داخل المشروع، ويدور العرض مع اتجاه الهاتف. ومن الكمبيوتر حدد مكانك على الشاشة. الدقة عادةً من 3 إلى 5 أمتار، ولا تغني عن الرفع المساحي. وموقعك لا يغادر جهازك.<span class="en">On site, press My place on your phone to see where you stand in the project. On a computer, pick your place on the screen. Usually within 3 to 5 m, not for setting out. Your location stays on this device.</span></dd>
   <dt>داخل المباني</dt><dd>امشِ نحو الباب فيُفتح تلقائيًا، أو اختر مكانًا داخليًا من «المناظر». وللانتقال بين الأدوار: اصعد الدرج أو استخدم السهمين.<span class="en">Walk to a door and it opens, or pick an inside place from Views. Take the stairs or use the floor arrows.</span></dd>
   <dt>الليل</dt><dd>زر «ليل» يعرض المشروع بإضاءته الليلية، محسوبة من أعمدة الإنارة والكشافات الموجودة في التصميم.<span class="en">Night shows the project under its own designed lighting.</span></dd>
@@ -259,7 +292,7 @@ body:not(.canloc) #loc{display:none}#top #loc[aria-pressed=true]{box-shadow:inse
 </form></div>
 <script>
 (()=>{
-const PAGE='qsab',VER='47f6c188f8d0',DB='qsab',KEY='code-'+PAGE,S=window.isSecureContext&&crypto.subtle,E=new TextEncoder(),$=s=>document.querySelector('#gate '+s),out=$('output'),inp=$('input'),btn=$('button');
+const PAGE='qsab',VER='bc76ffe5fc74',DB='qsab',KEY='code-'+PAGE,S=window.isSecureContext&&crypto.subtle,E=new TextEncoder(),$=s=>document.querySelector('#gate '+s),out=$('output'),inp=$('input'),btn=$('button');
 const store={get(k){try{return localStorage.getItem(k)||''}catch{return''}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch{}}};store.set('qsab-me','');
 const tell=(ar,en)=>{out.textContent=ar;const s=document.createElement('span');s.lang='en';s.dir='ltr';s.textContent=en;out.append(s)};
 const DEV=(()=>{let d=store.get('dev');if(!/^[A-Z2-9]{4}$/.test(d)){d=[...crypto.getRandomValues(new Uint8Array(4))].map(v=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[v%31]).join('');store.set('dev',d)}return d})();
