@@ -123,9 +123,21 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
  <button id="lmap" aria-pressed="false" hidden>خريطة الإضاءة<span class="en">Light map</span></button>
  <button id="photo" hidden>صورة<span class="en">Photo</span></button>
  <button id="man" aria-pressed="false" hidden>المرشد<span class="en">Guide</span></button>
+ <button id="loc" aria-pressed="false">موقعي<span class="en">My place</span></button>
  <button id="help">مساعدة<span class="en">Help</span></button>
  <button id="full">ملء الشاشة<span class="en">Full screen</span></button>
 </div>
+<div id="here" hidden></div>
+<style>
+body:not(.canloc) #loc{display:none}#top #loc[aria-pressed=true]{box-shadow:inset 0 -3px #5aa2f5}
+#guide .lc{display:none}.canloc #guide .lc{display:block}
+#here{position:fixed;z-index:3;top:var(--tb,68px);inset-inline-start:max(12px,env(safe-area-inset-right));width:min(400px,calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)));padding:8px 12px 9px;border-radius:14px;background:var(--panel);line-height:1.35}#here[hidden]{display:none}
+#here .l{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:10px;margin:0 0 3px;font-weight:700;font-size:14.5px}#here .b{font-weight:800;font-size:16px}#here .l .en{font-size:12px;font-weight:600;color:var(--soft)}
+#here .xy{direction:ltr;font:600 13.5px Montserrat,sans-serif;font-variant-numeric:tabular-nums;color:#fff}#here .xy i{font-style:normal;color:#8fc2ff}
+#here .row{display:flex;gap:6px;margin-top:6px}#here button{flex:1 1 0;min-height:46px;padding:4px 4px;border-radius:11px;background:rgba(255,255,255,.13);font-weight:700;font-size:14px;line-height:1.2;text-align:center}#here button .en{display:block;font-size:11px;font-weight:600;color:var(--soft)}#here button.go{background:var(--accent);color:#1c1206}#here button.go .en{color:inherit}#here .wide{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;margin-top:6px;padding:4px 10px;text-align:start}#here .wide .en{text-align:left}
+.m #here,#tour:not([hidden])~#here{display:none}.loc #lbar{top:calc(var(--tb,68px) + 168px)}
+@media (max-height:480px){#here{width:min(340px,46vw)}#here .l .en{display:none}}
+</style>
 <div id="lbar" hidden><b id="lval"></b><i></i><p><span>0.5</span><span>2</span><span>8</span><span>32</span><span>128 lux</span></p></div>
 <div id="hint" class="off"></div>
 <div id="shot" hidden><img alt="الصورة | Photo"><div><button class="go" data-k="save">حفظ<span class="en">Save</span></button><button data-k="send">إرسال<span class="en">Send</span></button><button data-k="x">إغلاق<span class="en">Close</span></button></div></div>
@@ -212,6 +224,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
  <section><h3>التنقل<span class="en">Moving around</span></h3><dl>
   <dt>عرض حر</dt><dd>إصبع للدوران، وإصبعان للتحريك والتقريب، ونقرتان للاقتراب.<span class="en">One finger turns, two fingers move and zoom, double-tap gets closer.</span></dd>
   <dt>تجول</dt><dd>العصا للمشي، واسحب الشاشة للنظر حولك.<span class="en">Stick to walk, drag to look around.</span></dd>
+  <dt class="lc">موقعي</dt><dd class="lc">وأنت في الموقع، اضغط «موقعي» من الهاتف فترى مكانك الحقيقي داخل المشروع، ويدور العرض مع اتجاه الهاتف. ومن الكمبيوتر حدد مكانك على الشاشة. الدقة عادةً من 3 إلى 5 أمتار، ولا تغني عن الرفع المساحي. وموقعك لا يغادر جهازك.<span class="en">On site, press My place on your phone to see where you stand in the project. On a computer, pick your place on the screen. Usually within 3 to 5 m, not for setting out. Your location stays on this device.</span></dd>
   <dt>داخل المباني</dt><dd>امشِ نحو الباب فيُفتح تلقائيًا، أو اختر مكانًا داخليًا من «المناظر». وللانتقال بين الأدوار: اصعد الدرج أو استخدم السهمين.<span class="en">Walk to a door and it opens, or pick an inside place from Views. Take the stairs or use the floor arrows.</span></dd>
   <dt>الليل</dt><dd>زر «ليل» يعرض المشروع بإضاءته الليلية، محسوبة من أعمدة الإنارة والكشافات الموجودة في التصميم.<span class="en">Night shows the project under its own designed lighting.</span></dd>
   <dt>الجولة</dt><dd>جولة جاهزة، ويمكنك إيقافها أو الانتقال بين محطاتها.<span class="en">A ready tour you can pause or skip through.</span></dd></dl></section>
@@ -246,7 +259,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </form></div>
 <script>
 (()=>{
-const PAGE='qsab',VER='2fffe6889ffe',DB='qsab',KEY='code-'+PAGE,S=window.isSecureContext&&crypto.subtle,E=new TextEncoder(),$=s=>document.querySelector('#gate '+s),out=$('output'),inp=$('input'),btn=$('button');
+const PAGE='qsab',VER='0972765702d1',DB='qsab',KEY='code-'+PAGE,S=window.isSecureContext&&crypto.subtle,E=new TextEncoder(),$=s=>document.querySelector('#gate '+s),out=$('output'),inp=$('input'),btn=$('button');
 const store={get(k){try{return localStorage.getItem(k)||''}catch{return''}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch{}}};store.set('qsab-me','');
 const tell=(ar,en)=>{out.textContent=ar;const s=document.createElement('span');s.lang='en';s.dir='ltr';s.textContent=en;out.append(s)};
 const DEV=(()=>{let d=store.get('dev');if(!/^[A-Z2-9]{4}$/.test(d)){d=[...crypto.getRandomValues(new Uint8Array(4))].map(v=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[v%31]).join('');store.set('dev',d)}return d})();
