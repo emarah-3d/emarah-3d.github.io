@@ -250,7 +250,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </form></div>
 <script>
 (()=>{
-const PAGE='qsab-vr',VER='dec9d6226a22',DB='qsab-vr',KEY='code-'+PAGE,S=window.isSecureContext&&crypto.subtle,E=new TextEncoder(),$=s=>document.querySelector('#gate '+s),out=$('output'),inp=$('input'),btn=$('button');
+const PAGE='qsab-vr',VER='bc304f256396',DB='qsab-vr',KEY='code-'+PAGE,S=window.isSecureContext&&crypto.subtle,E=new TextEncoder(),$=s=>document.querySelector('#gate '+s),out=$('output'),inp=$('input'),btn=$('button');
 const store={get(k){try{return localStorage.getItem(k)||''}catch{return''}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch{}}};store.set('qsab-me','');
 const tell=(ar,en)=>{out.textContent=ar;const s=document.createElement('span');s.lang='en';s.dir='ltr';s.textContent=en;out.append(s)};
 const DEV=(()=>{let d=store.get('dev');if(!/^[A-Z2-9]{4}$/.test(d)){d=[...crypto.getRandomValues(new Uint8Array(4))].map(v=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[v%31]).join('');store.set('dev',d)}return d})();
