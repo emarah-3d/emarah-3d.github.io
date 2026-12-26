@@ -68,6 +68,7 @@
 "poster.webp",
 "rain.bin",
 "shade.webp",
+"sunh.bin",
 "tex/asphalt.webp",
 "tex/band.webp",
 "tex/f_aca.webp",
@@ -123,5 +124,6 @@
 "tex/signs_s.webp",
 "tex/tac.webp",
 "tex/turf.webp",
-"tex/water.webp"
+"tex/water.webp",
+"wind.bin"
 ]
