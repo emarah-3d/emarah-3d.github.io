@@ -334,7 +334,7 @@ body:not(.own) #guide .vd,body:not(.cansun) #guide .tm{display:none}body:not(.ca
 </form></div>
 <script>
 (()=>{
-const PAGE='qsab-phase1',VER='bafee0597ee4',DB='qsab-phase1',KEY='code-'+PAGE,S=window.isSecureContext&&crypto.subtle,E=new TextEncoder(),$=s=>document.querySelector('#gate '+s),out=$('output'),inp=$('input'),btn=$('button');
+const PAGE='qsab-phase1',VER='61ca0cf2058f',DB='qsab-phase1',KEY='code-'+PAGE,S=window.isSecureContext&&crypto.subtle,E=new TextEncoder(),$=s=>document.querySelector('#gate '+s),out=$('output'),inp=$('input'),btn=$('button');
 const store={get(k){try{return localStorage.getItem(k)||''}catch{return''}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch{}}};store.set('qsab-me','');
 const tell=(ar,en)=>{out.textContent=ar;const s=document.createElement('span');s.lang='en';s.dir='ltr';s.textContent=en;out.append(s)};
 const DEV=(()=>{let d=store.get('dev');if(!/^[A-Z2-9]{4}$/.test(d)){d=[...crypto.getRandomValues(new Uint8Array(4))].map(v=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[v%31]).join('');store.set('dev',d)}return d})();
