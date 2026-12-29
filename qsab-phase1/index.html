@@ -105,6 +105,10 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #top button[aria-pressed=true]{box-shadow:inset 0 -3px var(--accent)}
 #top .en{display:block;font-size:11.5px;font-weight:600;color:var(--soft)}
 #list button.sw{box-shadow:inset 0 0 0 2px rgba(255,255,255,.28)}#list button.sw[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--accent)}
+#lit{position:fixed;z-index:3;left:50%;transform:translateX(-50%);top:var(--tb,68px);width:min(1080px,calc(100vw - 20px));padding:8px 10px;border-radius:14px;background:var(--panel)}#lit[hidden]{display:none}#lit p{margin:0 4px 7px;font-weight:700;font-size:15px;line-height:1.35}#lit p b{color:var(--accent);font-size:18px}#lit p .en{display:inline;margin-inline-start:8px;font-size:12px;font-weight:600;color:var(--soft)}
+#litk{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x}#litk button{flex:none;display:flex;align-items:center;gap:7px;min-height:46px;padding:4px 11px;border-radius:11px;background:rgba(255,255,255,.08);text-align:start;line-height:1.15;font-size:14px;font-weight:700}#litk button[aria-pressed=false]{opacity:.42}#litk i{width:13px;height:13px;border-radius:50%;flex:none}#litk b{font-size:17px}#litk .en{display:block;font-size:11px;font-weight:600;color:var(--soft)}
+@media(min-width:760px){#litk{flex-wrap:wrap}}
+body.rec #lit{display:none!important}
 #lbar{position:fixed;z-index:3;left:50%;transform:translateX(-50%);top:calc(68px + env(safe-area-inset-top));width:min(320px,76vw);padding:9px 12px 7px;border-radius:12px;background:var(--panel);pointer-events:none;direction:ltr}
 #lbar b{display:block;min-height:26px;font-size:18px;font-weight:800;text-align:center;direction:rtl}#lbar i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,#1a1f61,#0d73bf 25%,#1aad61 50%,#fad42e 75%,#e6381f)}
 #lbar p{margin:3px 0 0;display:flex;justify-content:space-between;font:600 12px Montserrat,sans-serif;color:var(--soft)}
@@ -123,6 +127,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
  <button id="meas" aria-pressed="false">قياس<span class="en">Measure</span></button>
  <button id="night" aria-pressed="false">ليل<span class="en">Night</span></button>
  <button id="lmap" aria-pressed="false" hidden>خريطة الإضاءة<span class="en">Light map</span></button>
+ <button id="litb" aria-pressed="false" hidden>المضيء<span class="en">Lit items</span></button>
  <button id="photo" hidden>صورة<span class="en">Photo</span></button>
  <button id="vid">فيديو<span class="en">Video</span></button>
  <button id="man" aria-pressed="false" hidden>المرشد<span class="en">Guide</span></button>
@@ -256,6 +261,7 @@ body:not(.own) #guide .vd,body:not(.cansun) #guide .tm{display:none}body:not(.ca
 .m #here,#tour:not([hidden])~#here{display:none}.loc #lbar{top:calc(var(--tb,68px) + 168px)}
 @media (max-height:480px){#here{width:min(340px,46vw)}#here .l .en{display:none}}
 </style>
+<div id="lit" hidden><p>مضيء حسب التصميم: <b id="litn"></b> <span class="en">Lit by design. Tap a mark for its details.</span></p><div id="litk"></div></div>
 <div id="lbar" hidden><b id="lval"></b><i></i><p><span>0.5</span><span>2</span><span>8</span><span>32</span><span>128 lux</span></p></div>
 <div id="hint" class="off"></div>
 <div id="shot" hidden><img alt="الصورة | Photo"><div><button class="go" data-k="save">حفظ<span class="en">Save</span></button><button data-k="send">إرسال<span class="en">Send</span></button><button data-k="x">إغلاق<span class="en">Close</span></button></div></div>
@@ -350,6 +356,7 @@ body:not(.own) #guide .vd,body:not(.cansun) #guide .tm{display:none}body:not(.ca
   <dt class="lc">موقعي</dt><dd class="lc">وأنت في الموقع، اضغط «موقعي» من الهاتف فترى مكانك الحقيقي داخل المشروع، ويدور العرض مع اتجاه الهاتف. ومن الكمبيوتر حدد مكانك على الشاشة. الدقة عادةً من 3 إلى 5 أمتار، ولا تغني عن الرفع المساحي. وموقعك لا يغادر جهازك.<span class="en">On site, press My place on your phone to see where you stand in the project. On a computer, pick your place on the screen. Usually within 3 to 5 m, not for setting out. Your location stays on this device.</span></dd>
   <dt>داخل المباني</dt><dd>امشِ نحو الباب فيُفتح تلقائيًا، أو اختر مكانًا داخليًا من «المناظر». وللانتقال بين الأدوار: اصعد الدرج أو استخدم السهمين.<span class="en">Walk to a door and it opens, or pick an inside place from Views. Take the stairs or use the floor arrows.</span></dd>
   <dt>الليل</dt><dd>زر «ليل» يعرض المشروع بإضاءته الليلية، محسوبة من أعمدة الإنارة والكشافات الموجودة في التصميم.<span class="en">Night shows the project under its own designed lighting.</span></dd>
+  <dt>المضيء</dt><dd>يظهر مع الليل: كل ما يضيء حسب التصميم، بالنوع والعدد. المس أي علامة لتفاصيلها.<span class="en">Lit items, shown at night: everything lit by design, by kind. Tap a mark for its details.</span></dd>
   <dt>الجولة</dt><dd>جولة جاهزة، ويمكنك إيقافها أو الانتقال بين محطاتها.<span class="en">A ready tour you can pause or skip through.</span></dd></dl></section>
 </div>
 <div id="card" hidden></div>
@@ -382,7 +389,7 @@ body:not(.own) #guide .vd,body:not(.cansun) #guide .tm{display:none}body:not(.ca
 </form></div>
 <script>
 (()=>{
-const PAGE='qsab-phase1',VER='56867806c963',DB='qsab-phase1',KEY='code-'+PAGE,S=window.isSecureContext&&crypto.subtle,E=new TextEncoder(),$=s=>document.querySelector('#gate '+s),out=$('output'),inp=$('input'),btn=$('button');
+const PAGE='qsab-phase1',VER='fda3ce87a3ec',DB='qsab-phase1',KEY='code-'+PAGE,S=window.isSecureContext&&crypto.subtle,E=new TextEncoder(),$=s=>document.querySelector('#gate '+s),out=$('output'),inp=$('input'),btn=$('button');
 const store={get(k){try{return localStorage.getItem(k)||''}catch{return''}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch{}}};store.set('qsab-me','');
 const tell=(ar,en)=>{out.textContent=ar;const s=document.createElement('span');s.lang='en';s.dir='ltr';s.textContent=en;out.append(s)};
 const DEV=(()=>{let d=store.get('dev');if(!/^[A-Z2-9]{4}$/.test(d)){d=[...crypto.getRandomValues(new Uint8Array(4))].map(v=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[v%31]).join('');store.set('dev',d)}return d})();
