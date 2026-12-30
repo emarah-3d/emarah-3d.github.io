@@ -40,7 +40,7 @@ ol{margin:10px 0 0;padding-inline-start:24px;color:var(--soft);font-size:16px}li
 </section></main>
 <script>
 (()=>{
-const S=crypto.subtle,E=new TextEncoder(),$=s=>document.querySelector(s),AB='0123456789ABCDEFGHJKMNPQRSTVWXYZ',OWN='xwZRYvyq0OTVyg7WdthcDV+Z19CVJPidgl1MVnT92Cl+djOrCAcapfWjMwR3CslzfFKO0s1oSsbOx30DgLnRVg==',LAST='2027-12-30';
+const S=crypto.subtle,E=new TextEncoder(),$=s=>document.querySelector(s),AB='0123456789ABCDEFGHJKMNPQRSTVWXYZ',OWN='pcAElMQDF8vP16OYB7539oPxO6D9176WXmobX5fX8ydbPuKS/0S8WsKLA+VXhfRtv0E9OvVh18cnwjWKQAQYBQ==',LAST='2027-12-30';
 const clean=c=>c.toUpperCase().replace(/O/g,'0').replace(/[IL]/g,'1').replace(/[^0-9A-Z]/g,''),dash=c=>c.match(/.{1,4}/g).join('-');
 const store={get(k){try{return localStorage.getItem(k)||''}catch{return''}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch{}}};
 const ymd=t=>new Date(t+108e5).toISOString().slice(0,10);let M=null,own='';const V={page:'qsab',days:'1',save:'0'};
