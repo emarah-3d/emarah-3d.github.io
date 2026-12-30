@@ -178,10 +178,24 @@ body.rec #lit{display:none!important}
  <div class="row g" id="ahot"><span>شمس وهواء راكد<span class="en">Sunny and still</span></span><button>1</button><button>2</button><button>3</button></div>
  <div class="row"><button id="amap" aria-pressed="true">ألوان السرعة<span class="en">Speed colours</span></button><button id="asnd" aria-pressed="false">الصوت<span class="en">Sound</span></button><button id="aend">إغلاق<span class="en">Close</span></button></div>
 </div>
+<style>
+#ops #omode{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}#ops #omode button{font-size:12.5px;min-height:40px}#ops .cmk i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-inline-end:6px;vertical-align:-1px}#ops .cmk span::before{display:none}
+.cmb{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px}#ops .cmb button{min-height:46px;padding:4px 8px;border-radius:10px;background:rgba(255,74,61,.16);text-align:start;font-weight:700;font-size:12.5px;line-height:1.25}#ops .cmb b{display:block;font:700 13px/1.3 Montserrat,sans-serif;color:#ff9d94;direction:ltr;text-align:right}#ops .cmb .en{display:none}
+#cmh[hidden],#cmw[hidden]{display:none}#cmh{position:fixed;inset:0;z-index:6;pointer-events:none}#cmf{position:absolute;box-shadow:0 0 0 200vmax rgba(6,9,11,.93);border:2px solid rgba(255,255,255,.28);box-sizing:border-box}
+#cmn{position:absolute;top:10px;inset-inline-start:10px;max-width:calc(100% - 78px);padding:7px 12px;border-radius:10px;background:rgba(8,12,14,.72);color:#fff;font-size:13.5px;font-weight:600;line-height:1.45}#cmn b{display:block;font:800 18px/1.3 Montserrat,sans-serif}#cmn>span{display:block}#cmn .en{font-size:11px;color:#cfd6d8;margin-inline:8px}
+#cmt{position:absolute;bottom:10px;left:10px;padding:4px 10px;border-radius:8px;background:rgba(8,12,14,.72);color:#fff;font:700 14px/1.5 Montserrat,sans-serif;direction:ltr;font-variant-numeric:tabular-nums}#cmx{position:absolute;top:10px;inset-inline-end:10px;width:48px;height:48px;border-radius:12px;background:rgba(8,12,14,.8);color:#fff;font-size:22px;pointer-events:auto}
+.cmon #labels{display:none}.cmeye #top,.cmeye #dock,.cmeye #ops,.cmeye #opsl,.cmeye #labels,.cmeye #hint,.cmeye #nav,.cmeye #modes,.cmmon #top,.cmmon #ops,.cmmon #opsl,.cmmon #labels,.cmmon #hint,.cmmon #modes,.cmmon #day{visibility:hidden!important}.cmeye #opsl,.cmmon #opsl{display:none!important}
+#cmw{position:fixed;inset:0;z-index:7;color:#fff}#cmw .t{position:absolute;top:0;inset-inline:0;display:flex;align-items:center;gap:10px;padding:10px 14px}#cmw .t>b{flex:1;font-size:19px;font-weight:800;line-height:1.2}#cmw .t>b .en{display:block;font-size:12px;font-weight:600;color:#b9c3c6;text-align:end}#cmw button{min-height:46px;padding:4px 14px;border-radius:11px;background:rgba(255,255,255,.13);color:#fff;font-weight:700;font-size:14px;line-height:1.2}#cmw button .en{display:block;font-size:10.5px;color:#cfd6d8}#cmw button[aria-pressed=true]{background:var(--accent);color:#1c1206}#cmw button[aria-pressed=true] .en{color:rgba(28,18,6,.75)}#cmo{width:48px;padding:0!important;font-size:22px!important}#cmv{display:flex;gap:6px}
+#cmw .b{position:absolute;bottom:0;inset-inline:0;display:flex;gap:8px;padding:12px 14px calc(14px + env(safe-area-inset-bottom));align-items:stretch}#cmg{display:flex;gap:6px;flex:1}#cmg button{flex:1 1 0;padding:4px 4px}
+@media(max-width:760px) and (orientation:portrait){#cmn{top:auto;bottom:calc(100% + 10px);max-width:calc(100% - 20px)}#cmn .en{display:block;margin:0;text-align:end}#cmx{top:auto;bottom:calc(100% + 10px)}#cmn{padding-inline-end:64px}#cmt{bottom:auto;top:calc(100% + 10px)}}
+@media(max-width:760px){#cmw .t{padding:8px}#cmw .t>b{font-size:15px}#cmv button{padding:4px 8px!important;font-size:12.5px!important}#cmw .b{flex-direction:column}#cmg{display:grid;grid-template-columns:repeat(3,1fr)}}
+</style>
+<div id="cmh" hidden><div id="cmf"><div id="cmn"></div><div id="cmt"></div><button id="cmx" aria-label="إغلاق">×</button></div></div>
+<div id="cmw" hidden><div class="t"><b>شاشات المراقبة<span class="en">Live screens</span></b><div id="cmv"></div><button id="cmo" aria-label="إغلاق">×</button></div><div class="b"><div id="cmg"></div><button id="cma"></button></div></div>
 <canvas id="ofc" aria-hidden="true"></canvas><div id="opsl" hidden aria-hidden="true"></div>
 <div id="ops" hidden>
  <div class="hd"><b>السكان والتشغيل<span class="en">Residents and operation</span></b><span id="oclock"></span><button id="omin" aria-expanded="true" aria-label="تصغير اللوحة">⌃</button></div>
- <div class="row q" id="omode"><button>اليوم<span class="en">Day</span></button><button>الحافلات<span class="en">Buses</span></button><button>الإخلاء<span class="en">Escape</span></button><button>التسكين<span class="en">Rooms</span></button><button>الدليل<span class="en">Way</span></button><button>المطافئ<span class="en">Fire</span></button><button>النفايات<span class="en">Waste</span></button></div>
+ <div class="row q" id="omode"><button>اليوم<span class="en">Day</span></button><button>الحافلات<span class="en">Buses</span></button><button>الإخلاء<span class="en">Escape</span></button><button>التسكين<span class="en">Rooms</span></button><button>الدليل<span class="en">Way</span></button><button>المطافئ<span class="en">Fire</span></button><button>النفايات<span class="en">Waste</span></button><button>الكاميرات<span class="en">Cameras</span></button></div>
  <div id="obox"></div>
  <div class="row"><button id="oplay" class="go"></button><button id="ospd"></button><button id="oend">إغلاق<span class="en">Close</span></button></div>
 </div>
@@ -387,7 +401,7 @@ body:not(.own) #guide .vd,body:not(.cansun) #guide .tm{display:none}body:not(.ca
 </form></div>
 <script>
 (()=>{
-const PAGE='qsab',VER='833e6ea20dbd',DB='qsab',KEY='code-'+PAGE,S=window.isSecureContext&&crypto.subtle,E=new TextEncoder(),$=s=>document.querySelector('#gate '+s),out=$('output'),inp=$('input'),btn=$('button');
+const PAGE='qsab',VER='12f514f87073',DB='qsab',KEY='code-'+PAGE,S=window.isSecureContext&&crypto.subtle,E=new TextEncoder(),$=s=>document.querySelector('#gate '+s),out=$('output'),inp=$('input'),btn=$('button');
 const store={get(k){try{return localStorage.getItem(k)||''}catch{return''}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch{}}};store.set('qsab-me','');
 const tell=(ar,en)=>{out.textContent=ar;const s=document.createElement('span');s.lang='en';s.dir='ltr';s.textContent=en;out.append(s)};
 const DEV=(()=>{let d=store.get('dev');if(!/^[A-Z2-9]{4}$/.test(d)){d=[...crypto.getRandomValues(new Uint8Array(4))].map(v=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[v%31]).join('');store.set('dev',d)}return d})();
