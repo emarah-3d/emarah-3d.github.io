@@ -123,6 +123,17 @@ body.rec #lit{display:none!important}
 #stick i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:rgba(255,255,255,.92)}
 </style>
 <div id="top" hidden>
+ <button id="mn_bm" aria-haspopup="true" aria-expanded="false" aria-pressed="false">القياس والمناسيب<span class="en">Measure, levels</span></button>
+ <button id="mn_bl" aria-haspopup="true" aria-expanded="false" aria-pressed="false">اللوجستيات<span class="en">Logistics</span></button>
+ <button id="mn_br" aria-haspopup="true" aria-expanded="false" aria-pressed="false">السكان<span class="en">Residents</span></button>
+ <button id="mn_bs" aria-haspopup="true" aria-expanded="false" aria-pressed="false">السلامة والأمن<span class="en">Safety, security</span></button>
+ <button id="mn_bw" aria-haspopup="true" aria-expanded="false" aria-pressed="false">الوقت والطقس<span class="en">Time, weather</span></button>
+ <button id="mn_bi" aria-haspopup="true" aria-expanded="false" aria-pressed="false">الإنارة<span class="en">Lighting</span></button>
+ <button id="planb" aria-pressed="false" hidden>الجدول<span class="en">Schedule</span></button>
+ <button id="mn_bc" aria-haspopup="true" aria-expanded="false" aria-pressed="false">التصوير<span class="en">Photo, video</span></button>
+ <button id="mn_bv" aria-haspopup="true" aria-expanded="false" aria-pressed="false">العرض والمساعدة<span class="en">View, help</span></button>
+</div>
+<div id="tops" hidden>
  <button id="names" aria-pressed="true">الأسماء<span class="en">Names</span></button>
  <button id="meas" aria-pressed="false">قياس<span class="en">Measure</span></button>
  <button id="night" aria-pressed="false">ليل<span class="en">Night</span></button>
@@ -135,7 +146,6 @@ body.rec #lit{display:none!important}
  <button id="rainb" aria-pressed="false">المطر<span class="en">Rain</span></button>
  <button id="airb" aria-pressed="false">الرياح<span class="en">Wind</span></button>
  <button id="opsb" aria-pressed="false" hidden>السكان<span class="en">Residents</span></button>
- <button id="planb" aria-pressed="false" hidden>الجدول<span class="en">Schedule</span></button>
  <button id="loc" aria-pressed="false">موقعي<span class="en">My place</span></button>
  <button id="help">مساعدة<span class="en">Help</span></button>
  <button id="full">ملء الشاشة<span class="en">Full screen</span></button>
@@ -197,7 +207,7 @@ body.rec #lit{display:none!important}
 <canvas id="ofc" aria-hidden="true"></canvas><div id="opsl" hidden aria-hidden="true"></div>
 <div id="ops" hidden>
  <div class="hd"><b>السكان والتشغيل<span class="en">Residents and operation</span></b><span id="oclock"></span><button id="omin" aria-expanded="true" aria-label="تصغير اللوحة">⌃</button></div>
- <div class="row q" id="omode"><button>اليوم<span class="en">Day</span></button><button>الحافلات<span class="en">Buses</span></button><button>الإخلاء<span class="en">Escape</span></button><button>التسكين<span class="en">Rooms</span></button><button>الدليل<span class="en">Way</span></button><button>المطافئ<span class="en">Fire</span></button><button>النفايات<span class="en">Waste</span></button><button>الكاميرات<span class="en">Cameras</span></button><button>التناكر<span class="en">Tankers</span></button><button>اللوجستيات<span class="en">Logistics</span></button><button>الميول<span class="en">Slopes</span></button><button>الدرون<span class="en">Drone</span></button><button>الإسعاف<span class="en">Ambulance</span></button><button>الواجهات<span class="en">Facades</span></button></div>
+ <div class="row q" id="omode"><button>اليوم<span class="en">Day</span></button><button>الحافلات<span class="en">Buses</span></button><button>الإخلاء<span class="en">Escape</span></button><button>التسكين<span class="en">Rooms</span></button><button>الدليل<span class="en">Way</span></button><button>المطافئ<span class="en">Fire</span></button><button>النفايات<span class="en">Waste</span></button><button>الكاميرات<span class="en">Cameras</span></button><button>التناكر<span class="en">Tankers</span></button><button>الحركة<span class="en">Traffic</span></button><button>الميول<span class="en">Slopes</span></button><button>الدرون<span class="en">Drone</span></button><button>الإسعاف<span class="en">Ambulance</span></button><button>الواجهات<span class="en">Facades</span></button></div>
  <div id="obox"></div>
  <div class="row"><button id="oplay" class="go"></button><button id="ospd"></button><button id="oend">إغلاق<span class="en">Close</span></button></div>
 </div>
@@ -345,6 +355,17 @@ body:not(.own) #guide .vd,body:not(.cansun) #guide .tm{display:none}body:not(.ca
 @media(max-width:520px){#top button{padding:4px 9px;font-size:13.5px;white-space:nowrap}#top{gap:6px}#top.many{display:grid;grid-template-columns:repeat(4,1fr)}#top.many button{padding:4px 3px}#top.many~#off,#top.many~#lbar{top:calc(122px + env(safe-area-inset-top))}}
 #shot{position:fixed;inset:0;z-index:14;background:rgba(10,12,13,.9);display:grid;grid-template-rows:1fr auto;gap:14px;padding:calc(16px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));justify-items:center}#shot[hidden]{display:none}#shot img{max-width:100%;max-height:100%;min-height:0;object-fit:contain;border-radius:10px;align-self:center}#shot div{display:flex;gap:10px;width:100%;max-width:560px}#shot button{flex:1;min-height:54px;border-radius:13px;background:var(--panel);font-weight:800;font-size:16.5px;line-height:1.25}#shot button.go{background:var(--accent);color:#1c1206}#shot .en{display:block;font-size:12px;font-weight:600;opacity:.8}
 @media(max-height:480px){#mbar{top:64px;left:auto;right:12px;transform:none;width:330px;padding:8px 10px;gap:6px}#mbar .row button{min-height:38px}}
+
+#top button{white-space:nowrap;flex:none}#top [aria-haspopup]{position:relative;padding-inline-end:27px}#top [aria-haspopup]::after{content:"";position:absolute;inset-inline-end:11px;top:50%;width:7px;height:7px;margin-top:-6px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)}#top .one{padding-inline-end:14px}#top .one::after{display:none}#top [aria-expanded=true]{background:#3a4245}#top [aria-expanded=true]::after{transform:rotate(225deg);margin-top:-2px}
+#gmenu{position:fixed;z-index:8;display:grid;gap:5px;width:min(268px,calc(100vw - 20px));padding:8px;border-radius:14px;background:rgba(22,26,28,.98);box-shadow:0 10px 30px rgba(0,0,0,.35);overflow-y:auto;overscroll-behavior:contain}#gmenu.two{width:min(480px,calc(100vw - 20px));grid-template-columns:1fr 1fr}
+#gmenu button{min-height:52px;padding:5px 13px;border-radius:10px;background:rgba(255,255,255,.09);text-align:start;font-weight:700;font-size:15.5px;line-height:1.25}#gmenu button .en{display:block;font-size:11.5px;font-weight:600;color:var(--soft);text-align:end;direction:ltr}#gmenu button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--accent)}#gmenu button:hover{background:rgba(255,255,255,.17)}body.rec #gmenu{display:none}
+#ops #omode{display:grid!important;grid-template-columns:repeat(var(--n,4),1fr)!important;margin-inline:0;padding:0;overflow:visible}#ops #omode[hidden]{display:none!important}#ops.min #omode{display:none!important}#ops #omode button,#ops #omode button:nth-child(10),#ops #omode button:nth-child(11){grid-column:auto!important;flex:none;min-height:44px;font-size:13px;padding:3px 2px;letter-spacing:0}#omode .en{font-size:10.5px;letter-spacing:0}
+#mbar #mrow button{min-height:44px;font-size:14px;box-shadow:none}#mbar #mrow button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--accent)}#ink .fl{fill:#f08a2c;stroke:#101415;stroke-width:1.6;paint-order:stroke}#ink .lvl{font:800 17px Montserrat,Arial}#ink .lvd{font:700 14px Montserrat,Arial;fill:#ffd9a8}
+@media(min-width:900px) and (min-height:481px){#mbar{top:var(--tb,68px);left:auto;right:max(12px,env(safe-area-inset-right));transform:none;width:384px}}
+@media(min-width:521px) and (max-width:1380px){#top button{padding-inline:10px;font-size:14px}#top [aria-haspopup]{padding-inline-end:23px}#top [aria-haspopup]::after{inset-inline-end:9px}#top .en{font-size:10.5px}#top{gap:6px}}@media(min-width:521px) and (max-width:1180px){#top.many{flex-wrap:wrap;justify-content:center}}
+@media(max-width:560px) and (orientation:portrait){.m #top{display:none!important}#mbar{top:calc(10px + env(safe-area-inset-top))}}
+@media(max-width:520px){#top [aria-haspopup]{padding-inline-end:3px}#top.many [aria-haspopup]::after{inset-inline-end:50%;top:auto;bottom:3px;margin:0 -3px 0 0;width:5px;height:5px;opacity:.8}#top.many{grid-template-columns:repeat(3,1fr)}#gmenu,#gmenu.two{width:calc(100vw - 20px);grid-template-columns:1fr 1fr}#gmenu button{font-size:14.5px;padding:5px 10px}}
+@media(max-height:480px) and (min-width:521px){#top{gap:4px}#top button{min-height:38px;padding:2px 7px;font-size:12px}#top .en{font-size:9px}#top [aria-haspopup]{padding-inline-end:7px}#top [aria-haspopup]::after{display:none}}@media(max-height:480px){#gmenu,#gmenu.two{width:min(560px,calc(100vw - 20px));grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}#gmenu button{min-height:46px}}
 </style>
 <div id="mbar" hidden>
  <div id="mres"></div>
@@ -354,7 +375,8 @@ body:not(.own) #guide .vd,body:not(.cansun) #guide .tm{display:none}body:not(.ca
 <div id="guide" hidden>
  <header><h2>طريقة الاستخدام</h2><button>إغلاق</button></header>
  <section><h3>القياس<span class="en">Measure</span></h3><dl>
-  <dt>ابدأ</dt><dd>اضغط «قياس»، ثم المس نقطتين، فتظهر المسافة والمسافة الأفقية وفرق المنسوب.<span class="en">Press Measure, then touch two points.</span></dd>
+  <dt>ابدأ</dt><dd>اضغط «القياس والمناسيب» ثم «قياس مسافة»، والمس نقطتين، فتظهر المسافة والمسافة الأفقية وفرق المنسوب.<span class="en">Press Measure and levels, then Distance, and touch two points.</span></dd>
+  <dt>المناسيب</dt><dd>من القائمة نفسها اختر «المناسيب»، والمس أي نقطة فيظهر منسوبها. أول نقطة هي المرجع لما بعدها.<span class="en">Levels: touch any spot to read its level. The first one is the reference.</span></dd>
   <dt>للدقة</dt><dd>اضغط مطولًا وحرّك إصبعك، فتظهر العلامة فوق الإصبع. ارفعه عندما تقف على النقطة الصحيحة.<span class="en">Hold and slide to aim, lift to place.</span></dd>
   <dt>□ رأس</dt><dd>يلتقط أركان المباني والأرصفة والبلاطات.<span class="en">Corner</span></dd>
   <dt>△ منتصف</dt><dd>يلتقط منتصف الضلع.<span class="en">Midpoint of an edge</span></dd>
@@ -367,9 +389,9 @@ body:not(.own) #guide .vd,body:not(.cansun) #guide .tm{display:none}body:not(.ca
   <dt class="tm">الوقت</dt><dd class="tm">حركة الشمس والظل الحقيقية في موقع المشروع من الشروق إلى الليل. حرّك المؤشر أو اضغط «تشغيل اليوم»، واختر التاريخ.<span class="en">The real sun and shadows on this site from sunrise to night. Move the slider or press Play the day, and choose a date.</span></dd>
   <dt class="rn">المطر</dt><dd class="rn">عاصفة تصميم الشبكة على مناسيب الموقع الحقيقية، وحركة المياه حتى مصارف الأمطار، ثم داخل مواسير الشبكة حتى بركة التجميع في مجمع المرافق، والفرق بعد إضافة المصارف الجديدة.<span class="en">The design storm on the real levels of the site: where the water runs, its way through the storm pipes to the detention pond of the wet utility compound, and what the new gratings change.</span></dd>
   <dt class="ai">الرياح</dt><dd class="ai">حركة الهواء بين المباني على ارتفاع الإنسان، من أكثر الاتجاهات تكرارًا عند موقع المشروع حسب سجل ناسا. حساب استرشادي على مباني المرحلة الأولى.<span class="en">How the air moves between the buildings at head height, from the most frequent directions at the site in the NASA record. An indicative calculation with the phase 1 buildings.</span></dd>
-  <dt class="lc">موقعي</dt><dd class="lc">وأنت في الموقع، اضغط «موقعي» من الهاتف فترى مكانك الحقيقي داخل المشروع، ويدور العرض مع اتجاه الهاتف. ومن الكمبيوتر حدد مكانك على الشاشة. الدقة عادةً من 3 إلى 5 أمتار، ولا تغني عن الرفع المساحي. وموقعك لا يغادر جهازك.<span class="en">On site, press My place on your phone to see where you stand in the project. On a computer, pick your place on the screen. Usually within 3 to 5 m, not for setting out. Your location stays on this device.</span></dd>
+  <dt class="lc">موقعي</dt><dd class="lc">وأنت في الموقع، اختر «موقعي» من قائمة «العرض والمساعدة» على الهاتف فترى مكانك الحقيقي داخل المشروع، ويدور العرض مع اتجاه الهاتف. ومن الكمبيوتر حدد مكانك على الشاشة. الدقة عادةً من 3 إلى 5 أمتار، ولا تغني عن الرفع المساحي. وموقعك لا يغادر جهازك.<span class="en">On site, press My place on your phone to see where you stand in the project. On a computer, pick your place on the screen. Usually within 3 to 5 m, not for setting out. Your location stays on this device.</span></dd>
   <dt>داخل المباني</dt><dd>امشِ نحو الباب فيُفتح تلقائيًا، أو اختر مكانًا داخليًا من «المناظر». وللانتقال بين الأدوار: اصعد الدرج أو استخدم السهمين.<span class="en">Walk to a door and it opens, or pick an inside place from Views. Take the stairs or use the floor arrows.</span></dd>
-  <dt>الليل</dt><dd>زر «ليل» يعرض المشروع بإضاءته الليلية، محسوبة من أعمدة الإنارة والكشافات الموجودة في التصميم.<span class="en">Night shows the project under its own designed lighting.</span></dd>
+  <dt>الليل</dt><dd>من قائمة «الإنارة» اختر «ليل» فيظهر المشروع بإضاءته الليلية، محسوبة من أعمدة الإنارة والكشافات الموجودة في التصميم.<span class="en">Night shows the project under its own designed lighting.</span></dd>
   <dt>المضيء</dt><dd>يظهر مع الليل: كل ما يضيء حسب التصميم، بالنوع والعدد. المس أي علامة لتفاصيلها.<span class="en">Lit items, shown at night: everything lit by design, by kind. Tap a mark for its details.</span></dd>
   <dt>الجولة</dt><dd>جولة جاهزة، ويمكنك إيقافها أو الانتقال بين محطاتها.<span class="en">A ready tour you can pause or skip through.</span></dd></dl></section>
 </div>
@@ -403,7 +425,7 @@ body:not(.own) #guide .vd,body:not(.cansun) #guide .tm{display:none}body:not(.ca
 </form></div>
 <script>
 (()=>{
-const PAGE='qsab',VER='dc95bd20c61b',DB='qsab',KEY='code-'+PAGE,S=window.isSecureContext&&crypto.subtle,E=new TextEncoder(),$=s=>document.querySelector('#gate '+s),out=$('output'),inp=$('input'),btn=$('button');
+const PAGE='qsab',VER='061d29c233ad',DB='qsab',KEY='code-'+PAGE,S=window.isSecureContext&&crypto.subtle,E=new TextEncoder(),$=s=>document.querySelector('#gate '+s),out=$('output'),inp=$('input'),btn=$('button');
 const store={get(k){try{return localStorage.getItem(k)||''}catch{return''}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch{}}};store.set('qsab-me','');
 const tell=(ar,en)=>{out.textContent=ar;const s=document.createElement('span');s.lang='en';s.dir='ltr';s.textContent=en;out.append(s)};
 const DEV=(()=>{let d=store.get('dev');if(!/^[A-Z2-9]{4}$/.test(d)){d=[...crypto.getRandomValues(new Uint8Array(4))].map(v=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[v%31]).join('');store.set('dev',d)}return d})();
