@@ -40,7 +40,7 @@ ol{margin:10px 0 0;padding-inline-start:24px;color:var(--soft);font-size:16px}li
 </section></main>
 <script>
 (()=>{
-const S=crypto.subtle,E=new TextEncoder(),$=s=>document.querySelector(s),AB='0123456789ABCDEFGHJKMNPQRSTVWXYZ',OWN='dEm01P/n9MznidoU9uwNc4VSGjJyHCctb1RIsNv0h6ZEtgGDuVrEBFgyjv93qm7w7hjqJcYk7xlaMD9j7XwHgQ==',LAST='2028-01-01';
+const S=crypto.subtle,E=new TextEncoder(),$=s=>document.querySelector(s),AB='0123456789ABCDEFGHJKMNPQRSTVWXYZ',OWN='Iaxb89w/fi/ySJQV6S7NG5xfX5HuALdVmoh1lOL9Yus7Jzr4p2ywmgU3l8Hb/AQjJfwQfGcZSCkQWB7wkWdCeg==',LAST='2028-01-02';
 const clean=c=>c.toUpperCase().replace(/O/g,'0').replace(/[IL]/g,'1').replace(/[^0-9A-Z]/g,''),dash=c=>c.match(/.{1,4}/g).join('-');
 const store={get(k){try{return localStorage.getItem(k)||''}catch{return''}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch{}}};
 const ymd=t=>new Date(t+108e5).toISOString().slice(0,10);let M=null,own='';const V={page:'qsab',days:'1',save:'0'};

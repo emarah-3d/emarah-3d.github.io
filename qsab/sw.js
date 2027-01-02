@@ -7,6 +7,6 @@ async function saved(path,v){try{const d=await db(),live=await get(d,'live');if(
 self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url),root=self.registration.scope;if(e.request.method!=='GET'||!u.href.startsWith(root))return;
   if(e.request.mode==='navigate'){      // newest page when online, saved page otherwise
-    e.respondWith((async()=>{const old=await saved('');try{const c=new AbortController(),t=setTimeout(()=>c.abort(),old?3500:30000),r=await fetch(u.href,{signal:c.signal,cache:'no-cache'});clearTimeout(t);if(r.ok||!old)return r}catch{}return old||Response.error()})());return}
+    e.respondWith((async()=>{const old=await saved('');try{const c=new AbortController(),t=setTimeout(()=>c.abort(),old&&!u.searchParams.has('u')?3500:30000),r=await fetch(u.href,{signal:c.signal,cache:'no-cache'});clearTimeout(t);if(r.ok||!old)return r}catch{}return old||Response.error()})());return}
   e.respondWith((async()=>await saved(u.href.split(/[?#]/)[0].slice(root.length),u.searchParams.get('v'))||fetch(e.request))());
 });
